@@ -245,11 +245,11 @@ select,input[type=month]{font:inherit;font-size:17px;padding:8px 10px;border:2px
       </div>
       <div class="ctl">
         <label for="in-yrs">Years of service when you retire <output id="o-yrs"></output></label>
-        <input id="in-yrs" type="range" min="20" max="35" step="1">
+        <input id="in-yrs" type="range" min="20" max="45" step="1">
       </div>
       <div class="ctl">
         <label for="in-age">Age your VRS retirement begins <output id="o-age"></output></label>
-        <input id="in-age" type="range" min="50" max="62" step="1">
+        <input id="in-age" type="range" min="50" max="65" step="1">
       </div>
       <div class="ctl">
         <label for="in-ss">Social Security estimate at 67 <output id="o-ss"></output></label>
@@ -258,10 +258,10 @@ select,input[type=month]{font:inherit;font-size:17px;padding:8px 10px;border:2px
       </div>
       <div class="ctl">
         <label for="in-bal">457(b), Roth and 401(a) balances combined <output id="o-bal"></output></label>
-        <input id="in-bal" type="range" min="0" max="800000" step="5000">
+        <input id="in-bal" type="range" min="0" max="2000000" step="5000">
       </div>
       <div class="btnrow"><button type="button" id="reset">Back to the example</button></div>
-      <p class="who">Everything you enter stays on this device. Nothing is sent to the Local or anyone else. Your sick leave and retirement month are entered in Chapters 11 and 12. This explainer covers members with 20 or more years of hazardous duty service, born in 1960 or later.</p>
+      <p class="who">Everything you enter stays on this device. Nothing is sent to the Local or anyone else. On a shared computer, tap Back to the example when you finish to erase your numbers. Your sick leave and retirement month are entered in Chapters 11 and 12. This explainer covers members with 20 or more years of hazardous duty service, born in 1960 or later.</p>
     </div>
   </details>
 </section>
@@ -698,7 +698,7 @@ select,input[type=month]{font:inherit;font-size:17px;padding:8px 10px;border:2px
       </div></section>
       <section class="step" data-step="5"><div class="card">
         <h3>Your last 120 days</h3>
-        <p>Mail VRS your paper application (VRS-5) 60 to 120 days out. Hazardous duty members cannot apply online, and your spouse signs if you are married.</p>
+        <p>Apply to VRS 60 to 120 days before your retirement begins. Ask VRS whether to apply in myVRS or on the paper form (VRS-5). If you are married, your spouse signs.</p>
         <p>File your CBIZ application before your last day. In your last month, file an exposure report and request your Occupational Health records.</p>
         <p>Medical and dental end on the last day of the month you separate. COBRA paperwork comes from P&amp;A Group, 1-800-688-2611.</p>
       </div></section>
@@ -761,7 +761,7 @@ select,input[type=month]{font:inherit;font-size:17px;padding:8px 10px;border:2px
     <li class="contact" data-topics="savings cbiz"><h3>IAFF Financial Corporation</h3><p>Financial planning for IAFF members and retirees, if you want help with planning.</p><div class="acts"><a class="tel" href="tel:202-737-1125">Call (202) 737-1125</a><a class="web" href="https://iaff-fc.com/retirement/" target="_blank" rel="noopener">iaff-fc.com</a></div></li>
     <li class="contact local" data-topics="wrong pension supplement cbiz savings survivor health life lastpay ss injury"><h3>IAFF Local 2598</h3><p>If something in your record looks wrong, or you are not getting clear answers, email the Executive Board. We can point you to the right person.</p><div class="acts"><a class="tel" href="mailto:eboard@Local2598.org">Email eboard@Local2598.org</a></div></li>
     </ul>
-    <p class="fine">Numbers checked October 2026. If one has changed, tell us at eboard@Local2598.org.</p>
+    <p class="fine">Numbers checked November 2026. If one has changed, tell us at eboard@Local2598.org.</p>
   </div>
 </section>
 
@@ -769,7 +769,7 @@ select,input[type=month]{font:inherit;font-size:17px;padding:8px 10px;border:2px
   <h2>Where to get your real numbers</h2>
   <p class="fine">This explainer is education, not financial, tax or legal advice. Local 2598 does not recommend any option over another. For advice on your situation, talk with a licensed financial professional.</p>
   <p>Every phone number and website is in <a href="#ch-call">Who to call</a>.</p>
-  <p class="fine">General information from IAFF Local 2598, not financial, legal or tax advice. Your official benefits are set by VRS, the Prince William County Supplemental Pension Plan and your Empower plan documents. Supplement amount as of July 1, 2025. CBIZ Option 2 starts at $940 a month under the 2025 Restatement and rises each August with inflation, within limits, as confirmed by CBIZ in October 2026; totals at 2% a year are illustrations. Early retirement reduction shown as 0.5% per month short of 25 years between ages 50 and 60. Long-term care costs are 2024 national medians. Presumption deadlines from Va. Code &sect; 65.2-402 and &sect; 65.2-406. Health insurance credits from the County credit brochure (July 2024) and VRS; Medicare figures from CMS for 2026. Published October 2026.</p>
+  <p class="fine">General information from IAFF Local 2598, not financial, legal or tax advice. Your official benefits are set by VRS, the Prince William County Supplemental Pension Plan and your Empower plan documents. Supplement amount as of July 1, 2025. CBIZ Option 2 starts at $940 a month under the 2025 Restatement and rises each August with inflation, within limits, as confirmed by CBIZ in October 2026; totals at 2% a year are illustrations. Early retirement reduction shown as 0.5% per month short of 25 years between ages 50 and 60. Long-term care costs are 2024 national medians. Presumption deadlines from Va. Code &sect; 65.2-402 and &sect; 65.2-406. Health insurance credits from the County credit brochure (July 2024) and VRS; Medicare figures from CMS for 2026. Published November 2026.</p>
 </footer>
 
 <script>
@@ -827,7 +827,7 @@ function drawVRS(m){
   s.appendChild(f);
   // step 2: slices
   var g=el('g',{'class':'layer','data-show':'2'});
-  var n=m.yrs, tw=520*(n/35), w=tw/n, x0=60;
+  var n=m.yrs, tw=520*(n/45), w=tw/n, x0=60;
   for(var i=0;i<n;i++){
     var r=el('rect',{'class':'gy flat-y','x':x0+i*w,'y':150,'width':Math.max(1,w-2),'height':80,'fill':i%2?'var(--c-pen)':'var(--c-cbiz)'});
     r.style.transitionDelay=(i*40)+'ms';
@@ -837,7 +837,7 @@ function drawVRS(m){
   g.appendChild(el('text',{'class':'lbl-b','x':x0,'y':130},fmt(m.penYfull/12)+' a month'));
   g.appendChild(el('text',{'class':'lbl-s','x':x0,'y':258},'1 year'));
   g.appendChild(el('text',{'class':'lbl-s','x':x0+tw,'y':258,'text-anchor':'end'},n+' years'));
-  g.appendChild(el('text',{'class':'lbl-s','x':580,'y':258,'text-anchor':'end'},n<34?'35':''));
+  g.appendChild(el('text',{'class':'lbl-s','x':580,'y':258,'text-anchor':'end'},n<44?'45':''));
   g.appendChild(el('text',{'class':'lbl','x':320,'y':310,'text-anchor':'middle'},'Each year: about '+fmt(m.perYear)+' a month, for life'));
   s.appendChild(g);
   // step 3: reduction bars
@@ -1028,7 +1028,7 @@ function drawPLOP(m){
   for(var a=lo;a<=hi;a+=2){ el5.appendChild(el('text',{'class':'tick','x':X(a),'y':276,'text-anchor':'middle'},a)); }
   if(m.unredAge!==null){
     el5.appendChild(el('rect',{'class':'gx flat-x','x':X(m.unredAge),'y':170,'width':Math.max(4,X(m.unredAge+1)-X(m.unredAge)),'height':40,'fill':'var(--c-cbiz)'}));
-    el5.appendChild(el('text',{'class':'lbl-s','x':X(m.unredAge),'y':160},'Unreduced at '+m.unredAge+', plus 1 year'));
+    var uEnd=X(m.unredAge)+225>630; el5.appendChild(el('text',{'class':'lbl-s','x':uEnd?625:X(m.unredAge),'y':160,'text-anchor':uEnd?'end':'start'},'Unreduced at '+m.unredAge+', plus 1 year'));
   } else {
     el5.appendChild(el('text',{'class':'lbl-s','x':60,'y':160},'At these numbers you would not reach an unreduced pension.'));
   }
@@ -1128,7 +1128,7 @@ function drawSAV(m){
     tl.appendChild(el('rect',{'x':170,'y':y,'width':440,'height':40,'rx':3,'fill':'none','stroke':'var(--line)','stroke-width':1.5}));
     var b=el('rect',{'class':'gx flat-x','data-grow':'3 4','x':X(rw[1]),'y':y,'width':610-X(rw[1]),'height':40,'rx':3,'fill':rw[2]}); b.style.transitionDelay=(i*200)+'ms';
     tl.appendChild(b);
-    tl.appendChild(el('text',{'class':'lbl-s','x':X(rw[1])+8,'y':y+60,'style':'font-size:15px'},rw[3]));
+    var nearEnd=X(rw[1])+8+180>630; tl.appendChild(el('text',{'class':'lbl-s','x':nearEnd?610:X(rw[1])+8,'y':y+60,'text-anchor':nearEnd?'end':'start','style':'font-size:15px'},rw[3]));
   });
   tl.appendChild(el('line',{'x1':X(leave),'y1':52,'x2':X(leave),'y2':290,'stroke':'var(--gold)','stroke-width':2.5,'stroke-dasharray':'5 5'}));
   tl.appendChild(el('text',{'class':'lbl-s','x':X(leave),'y':44,'text-anchor':'middle'},'You leave at '+leave));
@@ -1151,7 +1151,7 @@ function drawSAV(m){
     pc.appendChild(el('text',{'class':'lbl-b','x':60+Math.max(3,W*r[0]/mx)+10,'y':y+34,'style':'font-size:28px'},fmt(r[0])));
   });
   pc.appendChild(el('line',{'x1':60+W*m.hds/mx,'y1':60,'x2':60+W*m.hds/mx,'y2':240,'stroke':'var(--gold)','stroke-width':3,'stroke-dasharray':'6 6'}));
-  pc.appendChild(el('text',{'class':'lbl-s','x':60+W*m.hds/mx,'y':262,'text-anchor':'middle'},'$1,488 supplement'));
+  var sx=60+W*m.hds/mx; pc.appendChild(el('text',{'class':'lbl-s','x':sx<135?sx-4:sx,'y':262,'text-anchor':sx<135?'start':'middle'},'$1,488 supplement'));
   pc.appendChild(el('text',{'class':'lbl','x':60,'y':320},'Monthly, from a '+fmt(m.bal)+' combined balance'));
   s.appendChild(pc);
 }
@@ -1313,12 +1313,12 @@ function drawPRES(m){
   var cg=el('g',{'class':'layer','data-show':'3 4 5'});
   cg.appendChild(el('text',{'class':'lbl','x':40,'y':172,'style':'font-weight:600'},'Listed cancers'));
   cg.appendChild(el('rect',{'class':'gx flat-x','data-grow':'3 4 5','x':40,'y':184,'width':X(c10)-40,'height':44,'rx':3,'fill':'var(--c-cbiz)'}));
-  cg.appendChild(el('text',{'class':'lbl-on','x':X(c10)-12,'y':213,'text-anchor':'end','style':'font-weight:700;font-size:21px'},'Closes at '+c10));
+  var cIn=X(c10)-40>=150; cg.appendChild(el('text',{'class':cIn?'lbl-on':'lbl','x':cIn?X(c10)-12:X(c10)+12,'y':213,'text-anchor':cIn?'end':'start','style':'font-weight:700;font-size:21px'},'Closes at '+c10));
   t.appendChild(cg);
   var w=el('g',{'class':'layer','data-show':'4 5'});
   w.appendChild(el('rect',{'x':X(65),'y':160,'width':Math.max(0,600-X(65)),'height':80,'fill':'var(--cut)','opacity':'0.16'}));
   w.appendChild(el('line',{'x1':X(65),'y1':130,'x2':X(65),'y2':292,'stroke':'var(--cut)','stroke-width':4}));
-  w.appendChild(el('text',{'class':'lbl','x':X(65)-8,'y':266,'text-anchor':'end','style':'fill:var(--cut);font-weight:700'},'No cancer claim at 65+'));
+  var wIn=X(65)-8>=240; w.appendChild(el('text',{'class':'lbl','x':wIn?X(65)-8:X(65)+12,'y':266,'text-anchor':wIn?'end':'start','style':'fill:var(--cut);font-weight:700'},'No cancer claim at 65+'));
   t.appendChild(w);
   var late=el('g',{'class':'layer','data-show':'5'}), dx=m.age+4;
   late.appendChild(el('circle',{'cx':X(dx),'cy':130,'r':9,'fill':'var(--gold)','stroke':'var(--bg)','stroke-width':3}));
@@ -1362,7 +1362,7 @@ function drawL90(m){
   a.appendChild(v);
   s.appendChild(a);
   var c=el('g',{'class':'layer','data-show':'5'}), X=function(d){return 40+(d+120)*(560/120);};
-  [[-120,-60,'Mail VRS-5 on paper','var(--c-pen)',58],[-120,0,'File your CBIZ application','var(--c-cbiz)',128],[-120,-60,'Check Mobius: Final Pay Plan','var(--gold)',198],[-30,0,'Exposure report and records','var(--cut)',268]].forEach(function(r,i){
+  [[-120,-60,'Apply to VRS','var(--c-pen)',58],[-120,0,'File your CBIZ application','var(--c-cbiz)',128],[-120,-60,'Check Mobius: Final Pay Plan','var(--gold)',198],[-30,0,'Exposure report and records','var(--cut)',268]].forEach(function(r,i){
     var g=el('g',{'class':'layer','data-show':'5'}); g.style.transitionDelay=(i*180)+'ms';
     var end=r[1]===0&&r[0]>-60;
     g.appendChild(el('text',{'class':'lbl','x':end?X(r[1]):X(r[0]),'y':r[4]-10,'text-anchor':end?'end':'start','style':'font-weight:600;font-size:19px'},r[2]));
@@ -1389,7 +1389,7 @@ function renderPlan(m){
   I.push([addM(T,-60),'Five years out','Last chance to have supplemental life coverage in place, if you want to keep it in retirement at the County rate. If you want VRS long-term care insurance, premiums are based on your age when you enroll.']);
   I.push([addM(T,-12),'One year out','Log in to myVRS, CBIZ and Empower and check your salary history, years of service and beneficiaries. Get your Social Security estimate at ssa.gov/myaccount. Ask County HR Benefits whether you meet the 15-year County service rule for retiree health coverage.']);
   I.push([addM(T,-6),'Six months out','Run new estimates using this retirement date. VRS will ask you to choose a payout option: Basic, Survivor or PLOP. It is permanent once you retire. If you want help weighing CBIZ Option 2 or Option 3 and your 457(b) and 401(a), a licensed financial professional can walk through your situation.']);
-  I.push([addD(T,-120),'Your VRS application window','Mail your paper VRS-5 in this window, 60 to 120 days before your retirement begins. Hazardous duty members cannot apply online. If you are married, your spouse signs too.',fd(addD(T,-120)).replace(/, \d{4}$/,'')+' to '+fd(addD(T,-60))]);
+  I.push([addD(T,-120),'Your VRS application window','Apply to VRS in this window, 60 to 120 days before your retirement begins. Ask VRS whether to apply in myVRS or on the paper form (VRS-5). If you are married, your spouse signs too.',fd(addD(T,-120)).replace(/, \d{4}$/,'')+' to '+fd(addD(T,-60))]);
   I.push([addD(T,-119),'File your CBIZ application','Filing two to four months out leaves time for processing. CBIZ pays nothing for the time before you file. Check Mobius for the Final Pay Plan and confirm your leave payout.','By '+fd(L)]);
   I.push([addM(T,-1),'Your last month','File an exposure report for your last known exposure and request your Occupational Health records. Set your tax withholding, update beneficiaries and your address, move accounts to a personal email and return County property.']);
   I.push([L,'Your last day of work','County medical and dental end today, the last day of the month you separate. Watch for COBRA papers from P&A Group, 1-800-688-2611.']);

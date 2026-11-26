@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Join Local 2598 | New Member Application</title>
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --navy: #1B2F55;
+    --red: #B22234;
+    --ink: #1D2430;
+    --muted: #5A6475;
+    --field: #EEF2F8;
+    --line: #8A96AB;
+    --paper: #FFFFFF;
+    --wash: #F5F7FB;
+    font-family: "Century Gothic", "URW Gothic", "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: var(--wash);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 16px 64px; line-height: 1.5; }
+  .sheet { max-width: 720px; margin: 0 auto; background: var(--paper); padding: 32px 36px 40px;
+           border-top: 6px solid var(--navy); box-shadow: 0 1px 3px rgba(27,47,85,.12); }
+  header { text-align: center; padding-bottom: 18px; border-bottom: 2px solid var(--red); margin-bottom: 24px; }
+  header img { width: 104px; height: auto; display: block; margin: 0 auto 10px; }
+  header .org { color: var(--navy); font-weight: 700; font-size: .95rem; margin: 0; }
+  header .addr { color: var(--muted); font-size: .85rem; margin: 2px 0 0; }
+  h1 { color: var(--navy); font-size: 1.75rem; line-height: 1.2; text-align: center; margin: 0 0 6px; }
+  .lede { text-align: center; color: var(--muted); max-width: 56ch; margin: 0 auto 8px; }
+  h2 { color: var(--navy); font-size: 1.15rem; margin: 32px 0 14px; padding-bottom: 6px; border-bottom: 1px solid #C9D1DE; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+  .full { grid-column: 1 / -1; }
+  .csz { display: grid; grid-template-columns: 2fr .8fr 1.2fr; gap: 12px; }
+  label, legend { display: block; font-weight: 700; color: var(--navy); font-size: .92rem; margin-bottom: 5px; }
+  .hint { font-weight: 400; font-style: italic; color: var(--muted); font-size: .8rem; margin-left: 4px; }
+  input[type=text], input[type=email], input[type=tel], input[type=date] {
+    width: 100%; font: inherit; font-size: 1rem; color: var(--ink); padding: 10px 12px;
+    background: var(--field); border: 0; border-bottom: 2px solid var(--line); border-radius: 3px 3px 0 0; }
+  input:focus { outline: 3px solid rgba(27,47,85,.35); outline-offset: 1px; border-bottom-color: var(--navy); }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  .choices { display: flex; gap: 28px; padding-top: 4px; }
+  .choices label { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; color: var(--ink); font-size: 1rem; cursor: pointer; }
+  input[type=radio], input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--navy); }
+  .err { display: none; color: var(--red); font-size: .82rem; margin-top: 4px; }
+  .invalid .err { display: block; }
+  .invalid input { border-bottom-color: var(--red); }
+  .auth { background: var(--wash); border-left: 4px solid var(--navy); padding: 14px 16px; font-size: .95rem; }
+  .auth strong { color: var(--navy); }
+  .consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: .95rem; }
+  .consent input { flex: none; margin-top: 2px; }
+  .consent label { font-weight: 400; color: var(--ink); font-size: .95rem; margin: 0; }
+
+  /* the signature line: the one thing that should feel like the paper form */
+  .sigwrap { position: relative; margin-top: 6px; }
+  canvas#sig { display: block; width: 100%; height: 170px; background: var(--paper);
+               border: 1px dashed #B9C2D2; border-radius: 4px; touch-action: none; cursor: crosshair; }
+  .sigline { position: absolute; left: 18px; right: 18px; bottom: 38px; border-bottom: 2px solid var(--navy); pointer-events: none; }
+  .sigx { position: absolute; left: 20px; bottom: 42px; color: var(--navy); font-size: 1.4rem; font-weight: 700; pointer-events: none; }
+  .sigtip { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; color: var(--muted); font-size: .8rem; pointer-events: none; }
+  .sigbar { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: .9rem; color: var(--muted); }
+  .linkbtn { background: none; border: 0; color: var(--navy); font: inherit; text-decoration: underline; cursor: pointer; padding: 4px; }
+
+  .submit { margin-top: 30px; text-align: center; }
+  button.primary { font: inherit; font-weight: 700; font-size: 1.05rem; color: #fff; background: var(--navy);
+                   border: 0; border-radius: 4px; padding: 14px 36px; cursor: pointer; min-width: 260px; }
+  button.primary:hover { background: #142443; }
+  button.primary:focus-visible, .linkbtn:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  button.primary[disabled] { opacity: .6; cursor: progress; }
+  .fine { color: var(--muted); font-size: .82rem; margin-top: 10px; }
+  .banner { display: none; padding: 14px 16px; margin-top: 18px; border-radius: 4px; font-size: .95rem; }
+  .banner.bad { display: block; background: #FBECEE; color: #7A1424; border-left: 4px solid var(--red); }
+  .hp { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+
+  .done { display: none; text-align: center; padding: 20px 0 8px; }
+  .done h1 { margin-bottom: 12px; }
+  .done p { max-width: 52ch; margin: 0 auto 12px; }
+  .next { text-align: left; max-width: 52ch; margin: 18px auto 0; padding-left: 1.2em; }
+  .next li { margin-bottom: 8px; }
+  a { color: var(--navy); }
+  footer { text-align: center; margin-top: 34px; color: var(--muted); font-size: .82rem; }
+  footer .mission { font-style: italic; max-width: 60ch; margin: 4px auto 0; }
+
+  @media (max-width: 600px) {
+    .sheet { padding: 24px 18px 32px; }
+    .grid, .csz { grid-template-columns: 1fr; }
+    h1 { font-size: 1.45rem; }
+    button.primary { width: 100%; min-width: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header>
+    <img src="assets/seal.png" alt="Prince William Professional Fire Fighters, IAFF Local 2598 seal">
+    <p class="org">Prince William Professional Firefighters | IAFF Local 2598</p>
+    <p class="addr">4565 Daisy Reid Avenue, Suite 212, Woodbridge, VA 22192</p>
+  </header>
+
+  <section id="formView">
+    <h1>New Member Application</h1>
+    <p class="lede">Fill this out, sign at the bottom, and send it. A copy comes to your email and goes to our Secretary/Treasurer.</p>
+
+    <form id="app" novalidate>
+      <h2>Member information</h2>
+      <div class="grid">
+        <div class="full" data-f><label for="fullName">Full name</label>
+          <input id="fullName" name="fullName" type="text" autocomplete="name" required>
+          <div class="err">Enter your full name.</div></div>
+
+        <div data-f><fieldset><legend>Gender</legend>
+          <div class="choices">
+            <label><input type="radio" name="gender" value="Male" required> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+          </div></fieldset>
+          <div class="err">Choose one.</div></div>
+
+        <div data-f><label for="dob">Date of birth</label>
+          <input id="dob" name="dob" type="date" autocomplete="bday" required>
+          <div class="err">Enter your date of birth.</div></div>
+
+        <div class="full" data-f><label for="street">Home address</label>
+          <input id="street" name="street" type="text" autocomplete="street-address" required>
+          <div class="err">Enter your street address.</div></div>
+
+        <div class="full csz">
+          <div data-f><label for="city">City</label>
+            <input id="city" name="city" type="text" autocomplete="address-level2" required>
+            <div class="err">Enter a city.</div></div>
+          <div data-f><label for="state">State</label>
+            <input id="state" name="state" type="text" autocomplete="address-level1" maxlength="2" value="VA" required>
+            <div class="err">Two letters.</div></div>
+          <div data-f><label for="zip">ZIP</label>
+            <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" required>
+            <div class="err">Enter a 5 digit ZIP.</div></div>
+        </div>
+
+        <div data-f><label for="email">Personal email <span class="hint">(not a county address)</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <div class="err" id="emailErr">Enter a personal email address.</div></div>
+
+        <div data-f><label for="phone">Cell phone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+          <div class="err">Enter a 10 digit phone number.</div></div>
+
+        <div class="full" data-f><label for="empNo">PWC employee number <span class="hint">(not your 90???? number)</span></label>
+          <input id="empNo" name="empNo" type="text" inputmode="numeric" required>
+          <div class="err">Enter your PWC employee number.</div></div>
+      </div>
+
+      <h2>Authorization for dues deduction</h2>
+      <p class="auth">I, <strong id="authName">[your name]</strong>, an employee of the Prince William County Department of Fire and Rescue, authorize the withholding of dues in the sum equal to 1.2% of the starting annual salary for a Fire and Rescue Technician I, to be divided into twenty-six (26) equal payments per year. This amount is currently <strong>$28.70 per pay period</strong>.</p>
+
+      <div class="consent" data-f>
+        <input id="agree" name="agree" type="checkbox" required>
+        <label for="agree">I agree to the dues deduction above and agree that my electronic signature below is the same as my handwritten signature.</label>
+      </div>
+      <div class="err" id="agreeErr" style="margin-left:30px">Check the box to continue.</div>
+
+      <h2>Signature</h2>
+      <div class="sigwrap" id="sigField">
+        <canvas id="sig" aria-label="Signature pad. Draw your signature with a finger, stylus, or mouse." role="img"></canvas>
+        <div class="sigline"></div><div class="sigx">X</div>
+        <div class="sigtip" id="sigTip">Sign here with your finger or mouse</div>
+      </div>
+      <div class="sigbar"><span>Date: <strong id="today"></strong></span><button type="button" class="linkbtn" id="clearSig">Clear signature</button></div>
+      <div class="err" id="sigErr">Sign above to continue.</div>
+
+      <div class="hp" aria-hidden="true"><label for="website">Leave blank</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+
+      <div class="submit">
+        <button class="primary" type="submit" id="sendBtn">Send my application</button>
+        <p class="fine">Your information goes only to the Local 2598 Secretary/Treasurer.</p>
+      </div>
+      <div class="banner" id="banner" role="alert"></div>
+    </form>
+  </section>
+
+  <section class="done" id="doneView" tabindex="-1">
+    <h1>Application sent</h1>
+    <p>Welcome to Local 2598. A copy of your signed application is on its way to <strong id="doneEmail"></strong>.</p>
+    <p>If you don't see it in a few minutes, check your spam folder or email the Secretary/Treasurer at <a href="mailto:Local2598ST@gmail.com">Local2598ST@gmail.com</a>.</p>
+    <ul class="next">
+      <li>Sign up on our website at <a href="https://local2598.org">local2598.org</a>.</li>
+      <li>Follow us on <a href="https://www.facebook.com/IAFF2598">Facebook</a> and <a href="https://www.instagram.com/iaff2598/">Instagram</a>, and request to join our <a href="https://www.facebook.com/groups/34902753465">members-only Facebook group</a>.</li>
+      <li>Join us at the next general business meeting, the second Thursday of each month, at our office or virtually.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <div><strong>Mission of Local 2598</strong></div>
+    <p class="mission">Prince William Professional Fire Fighters Local 2598 strives to improve the quality of life of the community and membership by maintaining a representative voice and clear identity.</p>
+  </footer>
+</main>
+
+<script>
+/* Paste the Web App URL from Apps Script (Deploy > Manage deployments) between the quotes. */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwMqeoSNgWO9exai_-1TB0zPnkwYpPYdLPUr5M2v73gybfmGH2Z99wBGKJocxIPCkgm/exec";
+
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("app");
+  const today = new Date();
+  $("today").textContent = today.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+
+  $("fullName").addEventListener("input", (e) => {
+    $("authName").textContent = e.target.value.trim() || "[your name]";
+  });
+  $("state").addEventListener("input", (e) => { e.target.value = e.target.value.toUpperCase(); });
+
+  /* ---------- signature pad ---------- */
+  const canvas = $("sig"), ctx = canvas.getContext("2d");
+  let drawing = false, hasInk = false, last = null;
+  function sizeCanvas() {
+    const ratio = Math.max(window.devicePixelRatio || 1, 1);
+    const rect = canvas.getBoundingClientRect();
+    const keep = hasInk ? canvas.toDataURL() : null;
+    canvas.width = rect.width * ratio; canvas.height = rect.height * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.lineWidth = 2.4; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#0E1B36";
+    if (keep) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height); img.src = keep; }
+  }
+  const pt = (e) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  canvas.addEventListener("pointerdown", (e) => {
+    drawing = true; last = pt(e); canvas.setPointerCapture(e.pointerId);
+    ctx.beginPath(); ctx.arc(last.x, last.y, 1.1, 0, Math.PI * 2); ctx.fillStyle = "#0E1B36"; ctx.fill();
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!drawing) return;
+    const p = pt(e);
+    ctx.beginPath(); ctx.moveTo(last.x, last.y);
+    ctx.quadraticCurveTo(last.x, last.y, (last.x + p.x) / 2, (last.y + p.y) / 2);
+    ctx.lineTo(p.x, p.y); ctx.stroke(); last = p;
+    if (!hasInk) { hasInk = true; $("sigTip").style.visibility = "hidden"; $("sigErr").style.display = "none"; }
+  });
+  const stop = () => { drawing = false; };
+  canvas.addEventListener("pointerup", stop); canvas.addEventListener("pointercancel", stop);
+  $("clearSig").addEventListener("click", () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height); hasInk = false; $("sigTip").style.visibility = "visible";
+  });
+  window.addEventListener("resize", sizeCanvas); sizeCanvas();
+
+  /* Export the signature cropped and on white, so it prints cleanly on the PDF. */
+  function signaturePNG() {
+    const w = canvas.width, h = canvas.height, data = ctx.getImageData(0, 0, w, h).data;
+    let x0 = w, y0 = h, x1 = 0, y1 = 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (data[(y * w + x) * 4 + 3] > 0) {
+      if (x < x0) x0 = x; if (y < y0) y0 = y; if (x > x1) x1 = x; if (y > y1) y1 = y; }
+    const pad = 10; x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad);
+    x1 = Math.min(w, x1 + pad); y1 = Math.min(h, y1 + pad);
+    const out = document.createElement("canvas"); out.width = x1 - x0; out.height = y1 - y0;
+    const o = out.getContext("2d"); o.fillStyle = "#fff"; o.fillRect(0, 0, out.width, out.height);
+    o.drawImage(canvas, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
+    let res = out;
+    if (out.width > 900) { res = document.createElement("canvas"); res.width = 900; res.height = Math.round(out.height * 900 / out.width);
+      res.getContext("2d").drawImage(out, 0, 0, res.width, res.height); }
+    return res.toDataURL("image/png");
+  }
+
+  /* ---------- validation ---------- */
+  function setBad(el, bad) { const box = el.closest("[data-f]"); if (box) box.classList.toggle("invalid", bad); return !bad; }
+  function validate() {
+    let ok = true, first = null;
+    const check = (id, test) => { const el = $(id); const good = test(el.value.trim()); setBad(el, !good); if (!good) { ok = false; first = first || el; } };
+    check("fullName", (v) => v.split(/\s+/).length >= 2);
+    check("dob", (v) => !!v && new Date(v) < today);
+    check("street", (v) => v.length > 3);
+    check("city", (v) => v.length > 1);
+    check("state", (v) => /^[A-Z]{2}$/.test(v));
+    check("zip", (v) => /^\d{5}(-\d{4})?$/.test(v));
+    check("phone", (v) => v.replace(/\D/g, "").length === 10);
+    check("empNo", (v) => v.length > 0);
+    const em = $("email"), ev = em.value.trim().toLowerCase();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ev) && !/\.gov$/.test(ev);
+    $("emailErr").textContent = /\.gov$/.test(ev) ? "Use a personal email. Some union messages can't legally go to a .gov address." : "Enter a personal email address.";
+    setBad(em, !emailOk); if (!emailOk) { ok = false; first = first || em; }
+    const g = form.querySelector("input[name=gender]:checked");
+    setBad(form.querySelector("input[name=gender]"), !g); if (!g) { ok = false; first = first || form.querySelector("input[name=gender]"); }
+    const agreed = $("agree").checked; $("agreeErr").style.display = agreed ? "none" : "block";
+    if (!agreed) { ok = false; first = first || $("agree"); }
+    $("sigErr").style.display = hasInk ? "none" : "block";
+    if (!hasInk) { ok = false; first = first || canvas; }
+    if (first) first.scrollIntoView({ behavior: "smooth", block: "center" }), first.focus && first.focus({ preventScroll: true });
+    return ok;
+  }
+
+  /* ---------- submit ---------- */
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("banner").className = "banner";
+    if (!validate()) return;
+    const btn = $("sendBtn"); btn.disabled = true; btn.textContent = "Sending...";
+    const payload = {
+      fullName: $("fullName").value.trim(),
+      gender: form.querySelector("input[name=gender]:checked").value,
+      dob: $("dob").value,
+      street: $("street").value.trim(), city: $("city").value.trim(), state: $("state").value.trim(), zip: $("zip").value.trim(),
+      email: $("email").value.trim(), phone: $("phone").value.trim(), empNo: $("empNo").value.trim(),
+      agreed: true, signedDate: $("today").textContent, signature: signaturePNG(), website: $("website").value,
+    };
+    try {
+      const res = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || "The application wasn't saved.");
+      $("doneEmail").textContent = payload.email;
+      $("formView").style.display = "none"; $("doneView").style.display = "block";
+      $("doneView").focus(); window.scrollTo(0, 0);
+    } catch (err) {
+      const b = $("banner"); b.className = "banner bad";
+      b.textContent = "Your application didn't go through. Check your connection and try again. If it keeps happening, email Local2598ST@gmail.com. (" + err.message + ")";
+      btn.disabled = false; btn.textContent = "Send my application";
+    }
+  });
+})();
+</script>
+</body>
+</html>

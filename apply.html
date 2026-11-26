@@ -273,8 +273,9 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwMqeoSNgWO9exai_-1T
     check("phone", (v) => v.replace(/\D/g, "").length === 10);
     check("empNo", (v) => v.length > 0);
     const em = $("email"), ev = em.value.trim().toLowerCase();
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ev) && !/\.gov$/.test(ev);
-    $("emailErr").textContent = /\.gov$/.test(ev) ? "Use a personal email. Some union messages can't legally go to a .gov address." : "Enter a personal email address.";
+    const workEmail = /\.gov$|@(.+\.)?pwcgov\.org$/.test(ev);
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ev) && !workEmail;
+    $("emailErr").textContent = workEmail ? "Use a personal email, not your county (pwcgov.org) or other government address. Some union messages can't legally go to a work address." : "Enter a personal email address.";
     setBad(em, !emailOk); if (!emailOk) { ok = false; first = first || em; }
     const g = form.querySelector("input[name=gender]:checked");
     setBad(form.querySelector("input[name=gender]"), !g); if (!g) { ok = false; first = first || form.querySelector("input[name=gender]"); }

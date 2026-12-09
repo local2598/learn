@@ -34,6 +34,8 @@
   .full { grid-column: 1 / -1; }
   .csz { display: grid; grid-template-columns: 2fr .8fr 1.2fr; gap: 12px; }
   label, legend { display: block; font-weight: 700; color: var(--navy); font-size: .92rem; margin-bottom: 5px; }
+  .note { margin: 2px 0 6px; font-size: .85rem; color: var(--muted); }
+  .note strong { color: inherit; }
   .hint { font-weight: 400; font-style: italic; color: var(--muted); font-size: .8rem; margin-left: 4px; }
   input[type=text], input[type=email], input[type=tel], input[type=date] {
     width: 100%; font: inherit; font-size: 1rem; color: var(--ink); padding: 10px 12px;
@@ -145,9 +147,10 @@
           <input id="phone" name="phone" type="tel" autocomplete="tel" required>
           <div class="err">Enter a 10 digit phone number.</div></div>
 
-        <div class="full" data-f><label for="empNo">PWC employee number <span class="hint">(not your 90???? number)</span></label>
-          <input id="empNo" name="empNo" type="text" inputmode="numeric" required>
-          <div class="err">Enter your PWC employee number.</div></div>
+        <div class="full" data-f><label for="empNo">PWC payroll number</label>
+          <p class="note" id="empNoNote">Use your <strong>payroll number</strong>, not your 900 number (the ID that starts with 90).</p>
+          <input id="empNo" name="empNo" type="text" inputmode="numeric" aria-describedby="empNoNote" required>
+          <div class="err">Enter your PWC payroll number (not your 900 number).</div></div>
       </div>
 
       <h2>Authorization for dues deduction</h2>

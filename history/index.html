@@ -24,6 +24,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Helve
 #l2598-tl .big{color:var(--gold);font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:clamp(110px,18vw,210px);line-height:.85;text-align:right;letter-spacing:-2px}
 #l2598-tl .big small{display:block;color:#fff;font-size:clamp(20px,2.6vw,30px);letter-spacing:0;opacity:.9}
 #l2598-tl .draft{background:#fff3cd;color:#5c4400;font-size:14px;padding:10px 14px;border-radius:8px;margin-top:20px;max-width:60ch}
+#l2598-tl .tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--navy);border-bottom:1px solid #2E3C5C;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+#l2598-tl .tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+#l2598-tl .tabs a{flex:none;color:#fff;text-decoration:none;font:600 16px Barlow,sans-serif;padding:12px 14px;min-height:44px;border-bottom:3px solid transparent}
+#l2598-tl .tabs a:hover,#l2598-tl .tabs a:focus-visible{border-bottom-color:var(--gold);outline:none}
+html{scroll-padding-top:47px}
 #l2598-tl .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 #l2598-tl .chips button{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 #l2598-tl .chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#14213D}
@@ -87,7 +92,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Helve
 <div class="big">50<small>1977 to 2027</small></div>
 </div></section>
 
-<section class="band"><div class="wrap">
+<nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#timeline">Timeline</a><a href="#fallen-sec">Our fallen</a><a href="#presidents">Our presidents</a></div></nav>
+<section class="band" id="timeline"><div class="wrap">
 <div class="chips" id="chips">
 <button data-f="all" aria-pressed="true">Everything</button>
 <button data-f="u" aria-pressed="false">Local 2598</button>
@@ -100,13 +106,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Helve
 </div></section>
 
 <dialog id="lb"><button id="lbx">Close</button><div id="lbi"></div><p id="lbc"></p></dialog>
-<section class="band fallen"><div class="wrap">
+<section class="band fallen" id="fallen-sec"><div class="wrap">
 <h2>Our fallen</h2>
 <p class="lede">We honor every member lost in the line of duty, on the fireground and to the illnesses and injuries this job carries.</p>
 <div class="roll" id="fallen"></div>
 <p class="help">If you or someone you know is struggling, call or text 988. Help is there any time, day or night.</p>
 </div></section>
-<section class="band pres"><div class="wrap">
+<section class="band pres" id="presidents"><div class="wrap">
 <h2>Our presidents</h2>
 <div class="roll" id="roll"></div>
 </div></section>
@@ -125,25 +131,25 @@ const E=[
 [1967,"1967","s","Company 10 is organized in Dale City",""],
 [1969,"1969","d","A consolidated fire service","Fire marshals, communications and paid firefighters come together under one administration, led by Selby Jacobs."],
 [1969,"Feb 1969","f","The county's first ladder trucks","Two Seagrave aerials arrive, an 85-foot Truck 1 and a 100-foot tiller, the first fire apparatus the county ever bought.",0,0,{k:"photo",src:["clips/truck-1-county-yellow.jpg"],cap:"Truck 1, the county's first ladder truck, in county yellow."}],
-[1970,"1970","s","Companies 11 and 12 are formed","Company 11 is organized in the Sudley area, and the OWL company becomes two companies, 2 and 12. The county also creates its Training Division."],
-[1972,"June 1972","i","Hurricane Agnes","The greatest natural disaster in the county's recorded history. The OWL station at Botts becomes the disaster headquarters for eastern Prince William."],
+[1970,"1970","s","Companies 11 and 12 are formed","Company 11 is organized in the Sudley area, and the OWL company becomes two companies, 2 and 12. The county also creates its Training Division.",0,0,{k:"photo",cr:"From the PWC Career Firefighters History collection",src:["clips/station-11.jpg"],cap:"Station 11, Stonewall Jackson, in recent years."}],
+[1972,"June 1972","i","Hurricane Agnes","The greatest natural disaster in the county's recorded history. The OWL station at Botts becomes the disaster headquarters for eastern Prince William.",0,0,{k:"clipping",cr:"By Marilyn Muse, 1972",src:["clips/1972-agnes-botts-refuge.jpg"],cap:"\"Botts fire station was Occoquan's refuge,\" on the hundreds who sheltered at the OWL station during Hurricane Agnes."}],
 [1972,"1972","d","The county hires its first EMTs",""],
 [1976,"1976","u","Firefighters organize","The county's career firefighters meet as the Prince William County Firefighters Association. A first attempt to join the IAFF, led by Bill Yowell, Ed Rahl and Al Stephens, falls just short.",0,0,{k:"document",src:["clips/1976-association-letterhead.jpg","clips/1976-07-22-association-minutes.jpg"],cap:"The Association's letterhead and its minutes from July 22, 1976, signed by Secretary Joe R. Bailey. Ed McNiece, the Local's future first president, is already at work on the minimum manning committee."}],
 [1976,"1976","s","Station 13 is in service in Dale City","",0,1],
 [1977,"Sept 14, 1977","u","Local 2598 is chartered","With help from Fairfax County's IAFF Local 2068, the IAFF charters Local 2598. Forty-nine firefighters sign the charter roster.",1,0,{k:"clipping",cr:"By Bonnie Atwood, The Journal Messenger, Sept. 23, 1977",src:["clips/1977-09-23-messenger-new-union-local.jpg"],cap:"\"Firemen In County Turn Thumbs Up To New Union Local,\" Journal Messenger, Sept. 23, 1977."}],
 [1977,"Sept 1977","u","Ed McNiece becomes our first president","Newspaper coverage introduces the new local and its first president, Edward \"Ed\" McNiece. Members celebrate with a charter banquet.",0,0,{k:"photo",cr:"Courtesy of the Murphey family",src:["clips/mcniece-dam-site.jpg"],cap:"Ed McNiece receives a plaque for his service as the Local's first president, presented by John Murphey at a meeting at The Dam Site, Lake Jackson. From the Murphey family photos."}],
 [1978,"1978","u","Three on every engine","Three-person crews become the standard for fire apparatus."],
-[1978,"1978","s","Station 15 is in service in Evergreen","",0,1],
+[1978,"1978","s","Station 15 is in service in Evergreen","",0,1,{k:"photo",cr:"From the PWC Career Firefighters History collection",src:["clips/station-15.jpg"],cap:"Station 15, Evergreen, in recent years."}],
 [1978,"June 1978","d","The first organized recruit school","A four-week school held at Station 2, with Ed Rahl as instructor."],
 [1980,"Mar 6, 1980","i","The Colonial Pipeline spill","A ruptured pipeline under Route 234 sends fuel across Sudley Road and into Bull Run, threatening the Occoquan Reservoir.",0,0,{k:"clipping",cr:"By Mark Bailey, The Journal Messenger, March 7, 1980; and by Dave Roman, Becky Burcher and Dario Bernardini",src:["clips/1980-03-07-water-supply-safe.jpg","clips/1980-03-07-colonial-pipeline.jpg"],cap:"Journal Messenger front page, March 7, 1980, and \"Colonial pipeline ruptures in county.\""}],
 [1980,"July 24, 1980","u","General Order #1","The Department issues its General Rules of Conduct, which name Local 2598 directly. The same month, firefighters are retitled Fire and Rescue Technicians.",0,0,{k:"document",src:["clips/1980-07-24-general-order-1.jpg"],cap:"General Order #1, General Rules of Conduct, July 24, 1980, signed by Director Selby C. Jacobs."}],
-[1980,"1980","f","The first Honor Guard","Scott Davis, Hadden Culp, Dale McCleese and Joe Hamner form the first Fire and Rescue Honor Guard."],
+[1980,"1980","f","The first Honor Guard","Scott Davis, Hadden Culp, Dale McCleese and Joe Hamner form the first Fire and Rescue Honor Guard.",0,0,{k:"clipping",cr:"Photo by Steve Mawyer, Potomac News, Oct. 26, 1987",src:["clips/1987-10-26-color-guard.jpg"],cap:"The Fire and Rescue color guard presents the colors at RFK Stadium in 1987."}],
 [1980,"1980","s","Station 14 is in service","",0,1],
-[1981,"Sept 1981","s","Buckhall begins answering calls","The new Buckhall company, later Station 16, goes into service."],
+[1981,"Sept 1, 1981","s","The Buckhall company is chartered","Citizens of the Buckhall community form their own volunteer fire department, later Company 16."],
 [1982,"1982","u","The first Edward J. McNiece Award","Presented to Hadden Culp, honoring the Local's first president."],
 [1982,"1982","f","The first women earn their place","Lora Sharkey and Paula Stansel join the paid service. A year later they become the first women to complete probation to the same standard as every other firefighter.",1,0,{k:"clipping",cr:"By Dave Roman, Potomac News, about 1983",src:["clips/clip-1983-women-rookies.jpg"],cap:"\"Women rookies 'no big deal',\" Potomac News, about late 1983. Paula Stansel with firefighters Scott Kane and Tim Melton."}],
 [1984,"July 1, 1984","d","EMS Quality-Care Program takes effect","",0,0,{k:"document",src:["clips/1984-06-28-ems-quality-care.jpg"],cap:"The EMS Quality-Care Program agreement, June 28, 1984, effective July 1, 1984."}],
-[1984,"July 20, 1984","i","Joplin Road troop transport crash","A Marine Corps troop transport crashes on Joplin Road near Quantico. One Marine is killed and 21 are injured."],
+[1985,"Sept 28, 1985","s","Buckhall's new firehouse opens","Station 16 is dedicated on Davis Ford Road. Paid personnel staff it by day and volunteers at night.",0,0,{k:"clipping",cr:"By Kathi Keys, The Journal Messenger, Sept. 25, 1985",src:["clips/1985-09-25-buckhall-firehouse.jpg"],cap:"\"New Buckhall Firehouse To Open,\" with its continuation."}],
 [1985,"1985","u","A bridge to retirement","With the effort of Local members, the county adopts a supplemental retirement program for its career firefighters.",1],
 [1988,"1988","f","The first Hazardous Materials Officer","Linda Kolbe is hired as the county's first Hazardous Materials Officer."],
 [1988,"Oct 1988","d","Blue Ribbon Commission report","A county commission completes its review of how fire and rescue services are organized."],

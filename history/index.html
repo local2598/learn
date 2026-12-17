@@ -41,6 +41,7 @@ html{scroll-padding-top:47px}
 #l2598-tl li::before{content:"";position:absolute;left:82px;top:22px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--soft)}
 #l2598-tl li.u::before{border-color:var(--gold);background:var(--gold)}
 #l2598-tl li.f::before{border-color:var(--head)}
+#l2598-tl li.n::before{border-color:#C8102E}
 #l2598-tl li.i::before{border-color:var(--cut)}
 #l2598-tl .yr{font-size:30px;color:var(--soft);text-align:right;padding-top:6px}
 #l2598-tl li.u .yr{color:var(--head)}
@@ -99,7 +100,7 @@ html{scroll-padding-top:47px}
 <div class="big">50<small>1977 to 2027</small></div>
 </div></section>
 
-<nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#timeline">Timeline</a><a href="#fallen-sec">Our fallen</a><a href="#presidents">Our presidents</a><a href="#charter">Charter members</a><a href="share/" class="sh">Share your history</a></div></nav>
+<nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#timeline">Timeline</a><a href="#fallen-sec">Our fallen</a><a href="#presidents">Our presidents</a><a href="#charter">Charter members</a><a href="#conventions">IAFF conventions</a><a href="share/" class="sh">Share your history</a></div></nav>
 <section class="band" id="timeline"><div class="wrap">
 <div class="chips" id="chips">
 <button data-f="all" aria-pressed="true">Everything</button>
@@ -108,6 +109,7 @@ html{scroll-padding-top:47px}
 <button data-f="s" aria-pressed="false">Stations</button>
 <button data-f="f" aria-pressed="false">Firsts</button>
 <button data-f="i" aria-pressed="false">Major incidents</button>
+<button data-f="n" aria-pressed="false">The IAFF</button>
 </div>
 <ol id="tl"></ol>
 </div></section>
@@ -127,6 +129,11 @@ html{scroll-padding-top:47px}
 <h2>Our charter members</h2>
 <p class="lede">The 49 firefighters who signed the charter roster when the IAFF chartered Local 2598 on September 14, 1977.</p>
 <div class="names"><div>Stephen D. Adams</div><div>William C. Atkins Jr.</div><div>Wayne Ayers</div><div>Joseph R. Bailey</div><div>Roy A. Berry</div><div>John J. Bethel</div><div>Michael W. Bishop</div><div>A. Richard Cayer</div><div>Scott S. Davis</div><div>Joseph S. Dofflemyer</div><div>Stephen D. Dove</div><div>Steven W. Gilbert</div><div>Joseph E. Grove</div><div>Robert R. Hall</div><div>Joe V. Hamner</div><div>Dennis A. Harstad</div><div>Michael R. Hill</div><div>Robert W. Holman</div><div>Lawrence N. Hunsberger</div><div>Lawrence LaChance</div><div>Ernest H. Little</div><div>Claude L. Longerbeam</div><div>Kevin S. Lunsford</div><div>Thomas E. Maguire</div><div>David McIntosh</div><div>Edward J. McNiece Jr.</div><div>Ray D. Mitchell</div><div>Ned W. Overton</div><div>John J. Pauline</div><div>George A. Pendergraph Jr.</div><div>Donald D. Phillips</div><div>Edward A. Rahl</div><div>Dennis F. Rust</div><div>Thomas J. Schwartz</div><div>Otis Sexton</div><div>Jerry A. Shephard</div><div>Stephen A. Simmons</div><div>Michael V. Simpson</div><div>Richard D. "Ace" Simpson</div><div>Douglas C. Snably</div><div>William C. Spicer</div><div>Allan D. Stephens</div><div>James C. Tanner</div><div>Thomas Taylor</div><div>Darrell L. Thompson</div><div>Claude C. Twombly</div><div>Lawrence E. Vincent</div><div>Raymond G. Whitmore</div><div>William L. Yowell Jr.</div></div>
+</div></section>
+<section class="band pres" id="conventions"><div class="wrap">
+<h2>IAFF conventions</h2>
+<p class="lede" style="margin:0 0 18px;max-width:60ch">Local 2598 has sent delegates to the IAFF's conventions since our charter, where firefighters from across North America set the union's course.</p>
+<div class="roll" id="conv"></div>
 </div></section>
 
 <section class="band"><div class="wrap foot">
@@ -179,6 +186,7 @@ const E=[
 [2002,"Sept 21, 2002","u","Our 25th anniversary","Members celebrate 25 years at the Holiday Inn Express in Dumfries.",1,0,{k:"document",src:["clips/2002-09-21-25th-invitation.jpg"],cap:"The invitation to the Local's 25th anniversary celebration, Sept. 21, 2002."}],
 [2002,"Dec 2002","s","Station 20 opens","",0,0,{k:"photo",cr:"Photo: Prince William County",src:["https://www.pwcva.gov/assets/2021-03/Dale%20City%20Volunteer%20Fire%20Department%20-%20Station%2020.jpg"],cap:"Station 20 today."},["Dale City Volunteer Fire Department","https://dcvfd.org/our-story/"]],
 [2003,"2003","f","The nation's first free-standing CPAT facility","The Candidate Physical Ability Test facility opens in Prince William."],
+[2003,"2003","n","The SAFER Act becomes law","IAFF members, ours among them, win federal SAFER grants that help departments hire and keep firefighters."],
 [2004,"2004","u","The Local brings Truck 1 home","Retired in 1987 and sold at auction, the county's first ladder truck turns up for sale in Florida. Members vote to buy it back, and it still rolls in parades and community events.",1,0,{k:"photo",src:["clips/truck-1-restored.jpg"],cap:"Truck 1 today, restored and owned by Local 2598."}],
 [2005,"2005","s","Station 25 goes into service","",0,0,{k:"photo",cr:"Photo: Prince William County",src:["https://www.pwcva.gov/assets/2021-03/Nokesville%20Volunteer%20Fire%20Department%20-%20Station%2025.jpg"],cap:"Station 25 today."},["Nokesville Volunteer Fire and Rescue Department","http://www.nvfdrs.org/"]],
 [2005,"2005","d","Deployed for Hurricane Katrina","Members deploy to the Gulf Coast to help with recovery."],
@@ -191,7 +199,9 @@ const E=[
 [2015,"2015","u","The Tanner Award is created","James Tanner is its first recipient."],
 [2016,"2016","d","The Department turns 50","It publishes its \"History of Service\" book, and in July the paramedic program earns national accreditation."],
 [2017,"Sept 30, 2017","s","Station 26 opens on Davis Ford Road","",0,0,{k:"photo",cr:"Photo: Prince William County",src:["https://www.pwcva.gov/assets/2021-03/PWC%20Department%20of%20Fire%20%26%20Rescue%20-%20Station%2026.jpg"],cap:"Station 26 today."}],
+[2018,"July 7, 2018","n","The Firefighter Cancer Registry Act","A national registry to track cancer among firefighters becomes law after an IAFF push that members across the country joined."],
 [2019,"2019","s","Stations 5 and 6 are rebuilt","Nokesville's Station 5 reopens in June and Coles's Station 6 in September, each in a new building.",0,0,{k:"photo",cr:"Photo: Prince William County",src:["https://www.pwcva.gov/assets/2021-03/Nokesville%20Volunteer%20Fire%20Department%20-%20Station%205.jpg","https://www.pwcva.gov/assets/2021-05/Coles%20District%20Station%206.jpg"],cap:"The new Station 5, Nokesville, and Station 6, Coles."}],
+[2019,"July 29, 2019","n","The 9/11 victims' fund is made permanent","After years of IAFF advocacy, the fund for 9/11 responders and their families is extended for good."],
 [2020,"Feb 2020","d","A seat at the table","In 1980, the Department's rules barred officers from belonging to Local 2598. By 2020, the Local is a full partner: its logo is on the cover of the Fire and Rescue System's 2020 to 2024 strategic plan, right beside the Department and every volunteer company.",0,0,{k:"photo",cr:"Photo: Mitch Nason",src:["clips/2020-strategic-plan.jpg"],cap:"The Fire and Rescue System's 2020 to 2024 strategic plan, February 2020. The Local 2598 seal is at the bottom, among the Department and volunteer company patches."}],
 [2021,"Jan 2021","s","Station 22 opens in Groveton","Home to the heavy rescue, collapse and swiftwater teams.",0,1,{k:"photo",cr:"Photo: Prince William County",src:["https://www.pwcva.gov/assets/2021-05/Station%2022%20%28Groveton%29%283%29.jpg"],cap:"Station 22, Groveton, today."}],
 [2021,"2021","u","The supplemental pension is enhanced","After an outside review the Local pressed for, the supplemental retirement benefit is enhanced for the first time in more than 20 years."],
@@ -206,15 +216,17 @@ const E=[
 [2022,"Nov 2022","u","The county adopts a bargaining ordinance","The Board of County Supervisors adopts an ordinance allowing collective bargaining. Local 2598 spoke up for it at Board hearings along the way.",0,0,{k:"photo",cr:"Photo: Local 2598",src:["clips/2022-05-ordinance-hearing.jpg"],cap:"President Mitch Nason speaks at a Board of County Supervisors hearing on the ordinance, May 2022."}],
 [2023,"Apr 27, 2023","u","Local 2598 is certified","Local 2598 is certified as the exclusive representative of Prince William's career firefighters.",1],
 [2023,"Nov 2023","u","A first contract is reached","Local 2598 and the county reach a tentative agreement on the first firefighter contract."],
+[2023,"2023","n","Virginia's first contract in 40 years","Alexandria's IAFF Local 2141 ratifies the first firefighter contract in Virginia in more than 40 years. Local 2598's first contract follows within months."],
 [2024,"Jan 16, 2024","u","The first contract is ratified","The Board of County Supervisors ratifies the first collective bargaining agreement, effective July 1, 2024.",1],
 [2024,"Apr 10, 2024","u","The first contract is signed","Local 2598 and the county sign the first collective bargaining agreement at a ceremony at the Public Safety Training Academy.",0,0,{k:"photo",cr:"Photo: Local 2598",src:["clips/2024-04-contract-signing-shorter.jpg","clips/2024-04-contract-signing-nason.jpg","clips/2024-04-contract-signing-chief.jpg"],cap:"The first contract signing at the Training Academy, April 2024: County Executive Christopher Shorter presents President Mitch Nason with a framed copy, then President Nason and Fire Chief Tom LaBelle speak."}],
 [2025,"Feb 2025","d","Advanced cancer screening","Members begin advanced cancer screening through a new INOVA initiative, catching illness early."],
 [2025,"Aug 2025","u","A second contract","Members ratify a new contract after wage re-opener negotiations."],
 [2025,"Aug 2025","u","The Charitable Foundation is founded","The PWFF Charitable Foundation is formally established to help first responders and their families in times of need, and to offer scholarships.",0,0,{k:"photo",cr:"Logo: PWFF Charitable Foundation",src:["https://images.squarespace-cdn.com/content/v1/69bae86f1e826650cd7157a6/358dabf8-3cce-47ab-9f98-81429edb79e4/Logo.png?format=750w"],cap:"The PWFF Charitable Foundation logo."},["PWFF Charitable Foundation","https://www.pwffcharitablefoundationinc.org/"]],
 [2025,"Oct 2025","u","The supplemental pension is enhanced again","The supplemental retirement benefit is enhanced a second time for future retirees."],
+[2025,"Jan 5, 2025","n","The Social Security Fairness Act","After decades of IAFF advocacy, the law ending Social Security penalties on many public employees, firefighters among them, is signed."],
 [2027,"Sept 2027","u","Fifty years","Local 2598 celebrates 50 years of IAFF affiliation.",1]
 ];
-const tags={u:"Local 2598",d:"Department",f:"First",i:"Incident",s:"Station"};
+const tags={u:"Local 2598",d:"Department",f:"First",i:"Incident",s:"Station",n:"IAFF"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tl=document.getElementById('tl');
 function draw(f){
@@ -234,6 +246,8 @@ const F=[["Firefighter Johnny Thomas","2006","Occupational cancer"],["Technician
 document.getElementById('fallen').innerHTML=F.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span><span>${esc(p[2])}</span></div>`).join('');
 const P=[["Edward McNiece","1977 to 1980"],["John Murphey","1981 to 1982"],["Dale McCleese","1983"],["Ned Overton","1984 to 1986"],["Dave Doehler","1987"],["Steve Kersse","1988"],["Warren Whitley","1989"],["James Forgo","1990 to 1993"],["Jeff Crawford","1994 to 2006"],["Paul Hebert","2007 to 2020"],["Mitch Nason","2020 to present"]];
 document.getElementById('roll').innerHTML=P.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('');
+const C=[["Las Vegas, Nevada", "34th Convention, 1978"], ["Toronto, Ontario", "35th Convention, 1980"], ["Chicago, Illinois", "36th Convention, 1982"], ["Cincinnati, Ohio", "37th Convention, 1984"], ["Las Vegas, Nevada", "38th Convention, 1986"], ["Miami Beach, Florida", "39th Convention, 1988"], ["St. Louis, Missouri", "40th Convention, 1990"], ["Vancouver, British Columbia", "41st Convention, 1992"], ["Detroit, Michigan", "42nd Convention, 1994"], ["Honolulu, Hawaii", "43rd Convention, 1996"], ["Lake Buena Vista, Florida", "44th Convention, 1998"], ["Chicago, Illinois", "45th Convention, 2000"], ["Las Vegas, Nevada", "46th Convention, 2002"], ["Boston, Massachusetts", "47th Convention, 2004"], ["Toronto, Ontario", "48th Convention, 2006"], ["Las Vegas, Nevada", "49th Convention, 2008"], ["San Diego, California", "50th Convention, 2010"], ["Philadelphia, Pennsylvania", "51st Convention, 2012"], ["Cincinnati, Ohio", "52nd Convention, 2014"], ["Las Vegas, Nevada", "53rd Convention, 2016"], ["Seattle, Washington", "54th Convention, 2018"], ["Held online", "55th Convention, 2021"], ["Ottawa, Ontario", "56th Convention, 2022"], ["Boston, Massachusetts", "57th Convention, 2024"], ["Arlington, Texas", "58th Convention, 2026"]];
+document.getElementById('conv').innerHTML=C.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('');
 }
 </script>
 

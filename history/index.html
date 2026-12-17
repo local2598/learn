@@ -55,6 +55,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Helve
 #l2598-tl li.s::before{border-color:var(--soft);background:var(--soft)}
 #l2598-tl dialog p{margin:0;padding:12px 16px;font-size:15px}
 #l2598-tl dialog button{position:sticky;top:0;float:right;margin:8px;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--gold);color:#14213D;font:600 15px Barlow,sans-serif;cursor:pointer}
+#l2598-tl .fallen{background:var(--navy);color:#E6EAF2}
+#l2598-tl .fallen h2{color:#fff;font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+#l2598-tl .fallen .lede{margin:0 0 18px;max-width:60ch;color:#DCE2EC}
+#l2598-tl .fallen .roll div{background:#1E2D4D;border-top-color:var(--gold)}
+#l2598-tl .fallen .roll b{color:#fff}
+#l2598-tl .fallen .roll span{color:#C9D0DC;display:block}
+#l2598-tl .fallen .help{margin:20px 0 0;font-size:15px;color:#DCE2EC}
 #l2598-tl .pres{background:var(--card)}
 #l2598-tl .pres h2{color:var(--head);font-size:clamp(28px,4vw,40px);margin-bottom:18px}
 #l2598-tl .roll{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
@@ -92,6 +99,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Helve
 </div></section>
 
 <dialog id="lb"><button id="lbx">Close</button><div id="lbi"></div><p id="lbc"></p></dialog>
+<section class="band fallen"><div class="wrap">
+<h2>Our fallen</h2>
+<p class="lede">We honor every member lost in the line of duty, on the fireground and to the illnesses and injuries this job carries.</p>
+<div class="roll" id="fallen"></div>
+<p class="help">If you or someone you know is struggling, call or text 988. Help is there any time, day or night.</p>
+</div></section>
 <section class="band pres"><div class="wrap">
 <h2>Our presidents</h2>
 <div class="roll" id="roll"></div>
@@ -184,6 +197,8 @@ const lb=document.getElementById('lb');
 tl.addEventListener('click',ev=>{const c=ev.target.closest('.clip');if(!c)return;const m=E[+c.dataset.i][7];const box=document.getElementById('lbi');box.innerHTML=m.src.map((u,n)=>`<img src="${esc(u)}" alt="${esc(m.cap)}${m.src.length>1?', page '+(n+1):''}">`).join('');document.getElementById('lbc').textContent=m.cap;lb.showModal();box.scrollTop=0});
 document.getElementById('lbx').addEventListener('click',()=>lb.close());
 lb.addEventListener('click',ev=>{if(ev.target===lb)lb.close()});
+const F=[["Firefighter Johnny Thomas","2006","Occupational cancer"],["Technician I Kyle R. Wilson","April 16, 2007","Fireground, Marsh Overlook Drive"],["Lieutenant Timothy \"Timmy\" Lake","February 2011","Occupational cancer"],["Technician II Marcello Trejo","July 4, 2014","Recognized as a line-of-duty death"],["Technician II Derek Shifflett","October 12, 2022","Cardiac"],["Retired Assistant Chief Lance McClintock","May 14, 2025","Occupational cancer"]];
+document.getElementById('fallen').innerHTML=F.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span><span>${esc(p[2])}</span></div>`).join('');
 const P=[["Edward McNiece","1977 to 1980"],["John Murphey","1981 to 1982"],["Dale McCleese","1983"],["Ned Overton","1984 to 1986"],["Dave Doehler","1987"],["Steve Kersse","1988"],["Warren Whitley","1989"],["James Forgo","1990 to 1993"],["Jeff Crawford","1994 to 2006"],["Paul Hebert","2007 to 2020"],["Mitch Nason","2020 to present"]];
 document.getElementById('roll').innerHTML=P.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('');
 }

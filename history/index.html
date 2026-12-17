@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/seal.png">
+<title>Local 2598 history timeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0E1729);--ink:light-dark(#2D3748,#D5DCE8);--head:light-dark(#14213D,#ffffff);--soft:light-dark(#5A6577,#9AA6BB);--line:light-dark(#C9D0DC,#2E3C5C);--navy:#14213D;--gold:#F2A900;--card:light-dark(#EEF1F6,#18233B);--cut:light-dark(#C0392B,#E06D5E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+#l2598-tl .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+#l2598-tl .wrap{max-width:1100px;margin:0 auto}
+#l2598-tl h1,#l2598-tl h2,#l2598-tl .yr{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+#l2598-tl .hero{background:var(--navy);color:#fff;border-bottom:8px solid var(--gold);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+#l2598-tl .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+#l2598-tl .hero h1{font-size:clamp(34px,5vw,52px)}
+#l2598-tl .seal{width:84px;height:auto;display:block;margin-bottom:14px}
+#l2598-tl .hero p{max-width:60ch;color:#DCE2EC;margin:12px 0 0}
+#l2598-tl .big{color:var(--gold);font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:clamp(110px,18vw,210px);line-height:.85;text-align:right;letter-spacing:-2px}
+#l2598-tl .big small{display:block;color:#fff;font-size:clamp(20px,2.6vw,30px);letter-spacing:0;opacity:.9}
+#l2598-tl .draft{background:#fff3cd;color:#5c4400;font-size:14px;padding:10px 14px;border-radius:8px;margin-top:20px;max-width:60ch}
+#l2598-tl .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+#l2598-tl .chips button{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+#l2598-tl .chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#14213D}
+#l2598-tl .chips button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#l2598-tl ol{list-style:none;margin:0;padding:0;position:relative}
+#l2598-tl ol::before{content:"";position:absolute;left:88px;top:6px;bottom:6px;width:3px;background:var(--line)}
+#l2598-tl li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:34px;padding:12px 0;position:relative}
+#l2598-tl li::before{content:"";position:absolute;left:82px;top:22px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--soft)}
+#l2598-tl li.u::before{border-color:var(--gold);background:var(--gold)}
+#l2598-tl li.f::before{border-color:var(--head)}
+#l2598-tl li.i::before{border-color:var(--cut)}
+#l2598-tl .yr{font-size:30px;color:var(--soft);text-align:right;padding-top:6px}
+#l2598-tl li.u .yr{color:var(--head)}
+#l2598-tl .card{background:var(--card);border-radius:10px;padding:14px 18px}
+#l2598-tl li.key .card{border-left:6px solid var(--gold)}
+#l2598-tl .card h3{margin:0 0 4px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:23px;line-height:1.1;color:var(--head)}
+#l2598-tl .card p{margin:0;color:var(--soft);font-size:15px}
+#l2598-tl .meta{font-size:13px;color:var(--soft);margin-bottom:4px}
+#l2598-tl .tag{font-weight:600}
+#l2598-tl li.u .tag{color:light-dark(#9a6a00,var(--gold))}#l2598-tl li.f .tag{color:var(--head)}#l2598-tl li.i .tag{color:var(--cut)}
+#l2598-tl .about{font-style:italic}
+#l2598-tl .clip{display:flex;align-items:center;gap:12px;margin-top:12px;padding:6px 12px 6px 6px;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--head);font:600 15px Barlow,sans-serif;cursor:pointer}
+#l2598-tl .clip img{width:56px;height:56px;object-fit:cover;object-position:top;border-radius:4px}
+#l2598-tl .clip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#l2598-tl dialog{max-width:min(900px,94vw);width:100%;padding:0;border:0;border-radius:10px;background:var(--bg);color:var(--ink)}
+#l2598-tl dialog::backdrop{background:rgba(14,23,41,.8)}
+#l2598-tl dialog img{display:block;width:100%;height:auto}
+#l2598-tl dialog p{margin:0;padding:12px 16px;font-size:15px}
+#l2598-tl dialog button{position:sticky;top:0;float:right;margin:8px;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--gold);color:#14213D;font:600 15px Barlow,sans-serif;cursor:pointer}
+#l2598-tl .pres{background:var(--card)}
+#l2598-tl .pres h2{color:var(--head);font-size:clamp(28px,4vw,40px);margin-bottom:18px}
+#l2598-tl .roll{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+#l2598-tl .roll div{background:var(--bg);border-radius:8px;padding:12px 14px;border-top:6px solid var(--gold)}
+#l2598-tl .roll b{display:block;font-size:17px;color:var(--head)}
+#l2598-tl .roll span{color:var(--soft);font-size:14px}
+#l2598-tl .foot{color:var(--soft);font-size:14px}
+@media(max-width:640px){#l2598-tl .hero .wrap{grid-template-columns:1fr}#l2598-tl .big{text-align:left}
+#l2598-tl ol::before{left:7px}#l2598-tl li{grid-template-columns:1fr;gap:4px;padding-left:30px}#l2598-tl li::before{left:1px;top:18px}#l2598-tl .yr{text-align:left;font-size:26px;padding:0}}
+</style>
+
+</head>
+<body>
+<div id="l2598-tl">
+<section class="band hero"><div class="wrap">
+<div>
+<img class="seal" src="../assets/seal.png" alt="Local 2598 seal">
+<h1>Fifty years of Local 2598</h1>
+<p>From the county's first paid firefighter to an 800-member local. The milestones that built Prince William's career fire service and the union that stands with it.</p>
+<div class="draft">Working draft for review. Entries marked "about" still need a confirmed date before this goes live.</div>
+</div>
+<div class="big">50<small>1977 to 2027</small></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="chips" id="chips">
+<button data-f="all" aria-pressed="true">Everything</button>
+<button data-f="u" aria-pressed="false">Local 2598</button>
+<button data-f="d" aria-pressed="false">The Department</button>
+<button data-f="f" aria-pressed="false">Firsts</button>
+<button data-f="i" aria-pressed="false">Major incidents</button>
+</div>
+<ol id="tl"></ol>
+</div></section>
+
+<dialog id="lb"><button id="lbx">Close</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+<section class="band pres"><div class="wrap">
+<h2>Our presidents</h2>
+<div class="roll" id="roll"></div>
+</div></section>
+
+<section class="band"><div class="wrap foot">
+Department dates follow the Prince William County Department of Fire and Rescue "History of Service" timeline (2016). Union dates come from the Local's charter roster, newspaper coverage and records in the Local 2598 archive. Have a photo, a document or a correction? Contact the Local.
+</div></section>
+</div>
+
+<script>
+{
+const E=[
+[1966,"Jan 1966","d","First paid firefighter in the county","Phil Ponder is hired by the Dumfries-Triangle Volunteer Fire Department as a firehouse-man, the start of paid fire service in Prince William. A month later the county hires its first Fire Marshal, Selby Jacobs."],
+[1967,"1967","f","9-1-1 comes to Prince William","The county's 9-1-1 system is the first on the East Coast and the third in the nation."],
+[1969,"1969","d","A consolidated fire service","Fire marshals, communications and paid firefighters come together under one administration, led by Selby Jacobs."],
+[1972,"1972","d","The county hires its first EMTs","Hurricane Agnes hits the same year, bringing massive flooding."],
+[1975,"1975","f","The first women are hired","The first women hired into the paid service come in as trainees through a federal jobs program. None of them complete training."],
+[1976,"1976","u","Firefighters organize","An association of the county's career firefighters is already meeting, the forerunner of Local 2598. Manassas and Manassas Park become independent cities the same year."],
+[1977,"Sept 14, 1977","u","Local 2598 is chartered","The IAFF charters Local 2598. Forty-nine firefighters sign the charter roster.",1],
+[1977,"Sept 1977","u","Ed McNiece becomes our first president","Newspaper coverage introduces the new local and its first president, Edward \"Ed\" McNiece. Members celebrate with a charter banquet."],
+[1978,"June 1978","d","The first organized recruit school","A four-week school held at Station 2, with Ed Rahl as instructor."],
+[1980,"July 24, 1980","u","General Order #1","The county issues its Rules of Conduct, which recognize Local 2598. The same month brings a major increase to base pay."],
+[1982,"1982","u","The first Edward J. McNiece Award","Presented to Hadden Culp, honoring the Local's first president."],
+[1982,"Nov 29, 1982","f","The first women earn their place","Lora Sharkey and Paula Stansel (later Kane) join the paid service on the same day. A year later they become the first women to complete probation to the same standard as every other firefighter. Both went on to retire as lieutenants.",1,0,{src:"clips/clip-1983-women-rookies.jpg",cap:"\"Women rookies 'no big deal',\" Potomac News, about late 1983. Paula Stansel with firefighters Scott Kane and Tim Melton."}],
+[1984,"July 1, 1984","d","EMS Quality-Care Program takes effect",""],
+
+[1988,"Oct 1988","d","Blue Ribbon Commission report","The commission's plan to reorganize fire and rescue in the county is finalized."],
+[1989,"June 1989","d","The Department of Fire and Rescue is created","In October, Dr. Selby Jacobs is named Chief of Fire and Rescue. The county also creates the Fire and Rescue Association and puts two 24-hour medic units in service."],
+[1990,"July 1990","i","Bayview Apartments fire","A four-alarm fire with a roof collapse. Firefighters suffer burns and heat exhaustion; all make it out."],
+[1992,"1992","d","Station 18 opens",""],
+[1993,"Sept 1993","d","Company 17 opens",""],
+[1994,"1994","d","The TriData study and a new chief","After service failures and a member-driven push, the TriData report is released. In October, Mary Beth Michos becomes the Department's second chief."],
+[1995,"May 31, 1995","u","The Local sells its condo","The meeting place across from Potomac Hospital is sold."],
+[1996,"Nov 1996","u","Hosting the Department's 30th anniversary","Local 2598 hosts the reception marking 30 years of the Department, and members fill the boot for MDA."],
+[2002,"Sept 21, 2002","u","Our 25th anniversary","Members celebrate 25 years at the Holiday Inn Express in Dumfries.",1],
+[2003,"2003","f","The nation's first free-standing CPAT facility","The Candidate Physical Ability Test facility opens in Prince William."],
+[2007,"Apr 16, 2007","i","We lose Technician I Kyle Wilson","The Department's first fireground line-of-duty death. We remember him always.",1],
+[2015,"2015","u","The Tanner Award is created","James Tanner is its first recipient."],
+[2027,"Sept 2027","u","Fifty years","Local 2598 celebrates 50 years of IAFF affiliation.",1]
+];
+const tags={u:"Local 2598",d:"Department",f:"First",i:"Incident"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tl=document.getElementById('tl');
+function draw(f){
+ tl.innerHTML=E.filter(e=>f==="all"||e[2]===f).map(e=>`<li class="${e[2]}${e[5]?' key':''}"><div class="yr">${e[0]}</div><div class="card"><div class="meta"><span class="tag">${tags[e[2]]}</span> · ${e[6]?'<span class="about">about '+esc(e[1])+'</span>':esc(e[1])}</div><h3>${esc(e[3])}</h3>${e[4]?'<p>'+esc(e[4])+'</p>':''}${e[7]?`<button class="clip" data-src="${esc(e[7].src)}" data-cap="${esc(e[7].cap)}"><img src="${esc(e[7].src)}" alt=""><span>See the newspaper clipping</span></button>`:''}</div></li>`).join('');
+}
+draw("all");
+document.getElementById('chips').addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ for(const x of document.querySelectorAll('#chips button'))x.setAttribute('aria-pressed',x===b);
+ draw(b.dataset.f);
+});
+const lb=document.getElementById('lb');
+tl.addEventListener('click',ev=>{const c=ev.target.closest('.clip');if(!c)return;document.getElementById('lbi').src=c.dataset.src;document.getElementById('lbi').alt=c.dataset.cap;document.getElementById('lbc').textContent=c.dataset.cap;lb.showModal()});
+document.getElementById('lbx').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',ev=>{if(ev.target===lb)lb.close()});
+const P=[["Edward McNiece","1977 to 1980"],["John Murphey","1981 to 1982"],["Dale McCleese","1983"],["Ned Overton","1984 to 1986"],["Dave Doehler","1987"],["Steve Kersse","1988"],["Warren Whitley","1989"],["James Forgo","1990 to 1993"],["Jeff Crawford","1994 to 2006"],["Paul Hebert","2007 to 2020"],["Mitch Nason","2020 to present"]];
+document.getElementById('roll').innerHTML=P.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('');
+}
+</script>
+
+</body>
+</html>

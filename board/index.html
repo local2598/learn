@@ -40,6 +40,7 @@ footer p{margin:0 0 8px}
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 .group{margin-top:30px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .grid{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
 @media (min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
 .m{background:var(--panel);border-radius:8px;border-top:6px solid var(--gold);padding:20px 12px 16px;text-align:center}
@@ -63,8 +64,8 @@ footer p{margin:0 0 8px}
   <p>The elected officers and trustees who lead IAFF Local 2598 on behalf of its members.</p>
 </div></header>
 <main class="wrap">
-  <section class="group" aria-labelledby="officers-h">
-    <h2 id="officers-h">Officers</h2>
+  <section class="group" aria-labelledby="executive-board-h">
+    <h2 id="executive-board-h" class="sr">Executive Board</h2>
     <ul class="grid">
       <li class="m"><div class="av lg" aria-hidden="true">MN<img src="../assets/board/mitch-nason.jpg" alt="" loading="lazy" onerror="this.remove()"></div><b>Mitch Nason</b><span>President</span></li>
       <li class="m"><div class="av lg" aria-hidden="true">JD<img src="../assets/board/josh-dempsey.jpg" alt="" loading="lazy" onerror="this.remove()"></div><b>Josh Dempsey</b><span>Vice President</span></li>
@@ -72,11 +73,6 @@ footer p{margin:0 0 8px}
       <li class="m"><div class="av lg" aria-hidden="true">CM<img src="../assets/board/cager-mackaravitz.jpg" alt="" loading="lazy" onerror="this.remove()"></div><b>Cager Mackaravitz</b><span>Vice President</span></li>
       <li class="m"><div class="av lg" aria-hidden="true">JM<img src="../assets/board/joe-mirabile.jpg" alt="" loading="lazy" onerror="this.remove()"></div><b>Joe Mirabile</b><span>Secretary-Treasurer</span></li>
       <li class="m"><div class="av lg" aria-hidden="true">PR<img src="../assets/board/paul-racco.jpg" alt="" loading="lazy" onerror="this.remove()"></div><b>Paul Racco</b><span>Sergeant at Arms</span></li>
-    </ul>
-  </section>
-  <section class="group" aria-labelledby="trustees-h">
-    <h2 id="trustees-h">Trustees</h2>
-    <ul class="grid">
       <li class="m"><div class="av lg" aria-hidden="true">LS<img src="../assets/board/luke-stevens.jpg" alt="" loading="lazy" onerror="this.remove()"></div><b>Luke Stevens</b><span>Trustee</span></li>
       <li class="m"><div class="av lg" aria-hidden="true">EW<img src="../assets/board/eric-weaver.jpg" alt="" loading="lazy" onerror="this.remove()"></div><b>Eric Weaver</b><span>Trustee</span></li>
       <li class="m"><div class="av lg" aria-hidden="true">ZB<img src="../assets/board/zach-burnette.jpg" alt="" loading="lazy" onerror="this.remove()"></div><b>Zach Burnette</b><span>Trustee</span></li>

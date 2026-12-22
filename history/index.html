@@ -86,6 +86,11 @@ html{scroll-padding-top:47px}
 #l2598-tl .cphotos a{display:block}
 #l2598-tl .cphotos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
 #l2598-tl .cphotos figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+#l2598-tl .roll img.aw{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;border-radius:4px;margin:0 0 10px}
+#l2598-tl .roll a.awl{display:block}
+#l2598-tl .roll .vl{font-size:15px}
+#l2598-tl .awh{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:26px;color:var(--head);margin:28px 0 4px}
+#l2598-tl .pres .lede{margin:0 0 18px;max-width:62ch;color:var(--soft)}
 #l2598-tl .roll{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 #l2598-tl .roll div{background:var(--bg);border-radius:8px;padding:12px 14px;border-top:6px solid var(--gold)}
 #l2598-tl .roll b{display:block;font-size:17px;color:var(--head)}
@@ -108,7 +113,7 @@ html{scroll-padding-top:47px}
 <div class="big">50<small>1977 to 2027</small></div>
 </div></section>
 
-<nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#timeline">Timeline</a><a href="#fallen-sec">Our fallen</a><a href="#presidents">Our presidents</a><a href="#charter">Charter members</a><a href="#conventions">IAFF conventions</a><a href="share/" class="sh">Share your history</a></div></nav>
+<nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#timeline">Timeline</a><a href="#fallen-sec">Our fallen</a><a href="#presidents">Our presidents</a><a href="#charter">Charter members</a><a href="#conventions">IAFF conventions</a><a href="#awards">Award winners</a><a href="#recruits">Recruit classes</a><a href="share/" class="sh">Share your history</a></div></nav>
 <section class="band" id="timeline" data-view><div class="wrap">
 <div class="chips" id="chips">
 <button data-f="all" aria-pressed="true">Everything</button>
@@ -145,6 +150,23 @@ html{scroll-padding-top:47px}
 <div class="roll" id="conv"></div>
 </div></section>
 
+<section class="band pres" id="awards" data-view><div class="wrap">
+<h2>Award winners</h2>
+<p class="lede">Each December the Local honors members at its annual celebration. Two awards carry the names of the people who built this union.</p>
+<h3 class="awh">Edward J. McNiece Award</h3>
+<p class="lede">Named for Local 2598's first president, for a member who went above and beyond for the Local over the past year.</p>
+<div class="roll" id="awm"></div>
+<h3 class="awh">James C. Tanner Award</h3>
+<p class="lede">Named for charter member James Tanner, for a member's career-long service to Local 2598.</p>
+<div class="roll" id="awt"></div>
+<p class="lede" style="margin-top:22px">Missing a year? If you know a winner we haven't listed, or have a photo, please <a href="share/">share it with us</a>.</p>
+</div></section>
+<section class="band pres" id="recruits" data-view><div class="wrap">
+<h2>Recruit classes</h2>
+<p class="lede">Nearly every member of Local 2598 came up through a recruit class. Many classes made a video of their time at the academy. These videos were made by the recruits themselves and are linked on YouTube.</p>
+<div class="roll" id="rc"></div>
+<p class="lede" style="margin-top:22px">Don't see your class? If you have a link to your class video or a class photo, please <a href="share/">share it with us</a>.</p>
+</div></section>
 <section class="band"><div class="wrap foot">
 Department dates follow the Prince William County Department of Fire and Rescue "History of Service" timeline (2016). Union dates come from the Local's charter roster, newspaper coverage and records in the Local 2598 archive. Newspaper clippings are credited to their original publishers and writers and are shared here for historical, noncommercial purposes. If you hold the rights to any item and would like it credited differently or removed, please contact the Local.</div><div class="wrap" style="margin-top:18px"><a class="sharebtn" href="share/">Share your history with the Local</a> <span class="foot">Have a story, a photo, a document or a correction? We want to hear it.</span>
 </div></section>
@@ -256,6 +278,13 @@ document.getElementById('fallen').innerHTML=F.map(p=>`<div>${p[3]?'<img class="p
 const P=[["Edward McNiece","1977 to 1980"],["John Murphey","1981 to 1982"],["Dale McCleese","1983"],["Ned Overton","1984 to 1986"],["Dave Doehler","1987"],["Steve Kersse","1988"],["Warren Whitley","1989"],["James Forgo","1990 to 1993"],["Jeff Crawford","1994 to 2006"],["Paul Hebert","2007 to 2020"],["Mitch Nason","2020 to present"]];
 document.getElementById('roll').innerHTML=P.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('');
 const C=[["Las Vegas, Nevada", "34th Convention, 1978"], ["Toronto, Ontario", "35th Convention, 1980"], ["Chicago, Illinois", "36th Convention, 1982"], ["Cincinnati, Ohio", "37th Convention, 1984"], ["Las Vegas, Nevada", "38th Convention, 1986"], ["Miami Beach, Florida", "39th Convention, 1988"], ["St. Louis, Missouri", "40th Convention, 1990"], ["Vancouver, British Columbia", "41st Convention, 1992"], ["Detroit, Michigan", "42nd Convention, 1994"], ["Honolulu, Hawaii", "43rd Convention, 1996"], ["Lake Buena Vista, Florida", "44th Convention, 1998"], ["Chicago, Illinois", "45th Convention, 2000"], ["Las Vegas, Nevada", "46th Convention, 2002"], ["Boston, Massachusetts", "47th Convention, 2004"], ["Toronto, Ontario", "48th Convention, 2006"], ["Las Vegas, Nevada", "49th Convention, 2008"], ["San Diego, California", "50th Convention, 2010"], ["Philadelphia, Pennsylvania", "51st Convention, 2012"], ["Cincinnati, Ohio", "52nd Convention, 2014"], ["Las Vegas, Nevada", "53rd Convention, 2016"], ["Seattle, Washington", "54th Convention, 2018"], ["Held online", "55th Convention, 2021"], ["Ottawa, Ontario", "56th Convention, 2022"], ["Boston, Massachusetts", "57th Convention, 2024"], ["Arlington, Texas", "58th Convention, 2026"]];
+const AM=[["1982","Hadden Culp","The first recipient",""],["2018","Joe Mirabile","","clips/mcniece-award-mirabile-2018.jpg"],["2019","Cager Mackaravitz","","clips/mcniece-award-mackaravitz-2019.jpg"],["2020","Joe Mirabile","",""],["2021","Paul Racco","","clips/mcniece-award-racco.jpg"],["2022","Matt Pullen","","clips/mcniece-award-pullen-2022.jpg"],["2023","Dan Williams","","clips/mcniece-award-williams-2023.jpg"],["2024","Alex Paris","","clips/mcniece-award-paris-2024.jpg"],["2025","Eammon Radburn","",""],["2026","Alex Paris","","clips/mcniece-award-paris-2026.jpg"]];
+const AT=[["2015","James Tanner","The first recipient","clips/tanner-fill-the-boot.jpg"],["2020","Jeff Howdyshell","",""],["2022","Scott Davis","","clips/tanner-award-davis-2022.jpg"],["2024","Paul Hebert","","clips/tanner-award-hebert-2024.jpg"],["2025","Harry Wood","","clips/tanner-award-wood-2025.jpg"],["2026","Steve Yannarell","","clips/tanner-award-yannarell-2026.jpg"]];
+const awc=a=>`<div>${a[3]?`<a class="awl" href="${esc(a[3])}" target="_blank" rel="noopener"><img class="aw" src="${esc(a[3])}" alt="${esc(a[1])}, ${esc(a[0])}" loading="lazy"></a>`:''}<b>${esc(a[1])}</b><span>${esc(a[0])}${a[2]?', '+esc(a[2]):''}</span></div>`;
+document.getElementById('awm').innerHTML=AM.map(awc).join('');
+document.getElementById('awt').innerHTML=AT.map(awc).join('');
+const RC=[["","The first recruit school","1978. Four weeks at Station 2, taught by Ed Rahl",""],["90-1","\"Fire Dawgs\"","1990",""],["08-1","","2008","X58hDjyzvPA"],["13-1","","Burn finale","rgfFGA5bYP0"],["13-2","","","svlmXD8Mh6o"],["14-1","\"Cohortes Vigilum\"","","uBn3le0zWJI"],["15-1","","","WpLepSNkECU"],["15-2","","","fqjq80PENeQ"],["16-2","","","7i8Hy_af3iU"],["16-3","\"Iron Company\"","","d-iTjIgbWu8"],["17-1","\"First Due Crew\"","","vrDxc-1_2NE"],["18-1","\"Motley Crew\"","","z5dQpMIC1Jw"],["18-2","\"Wolfpack\"","","IjYqs2MUFJo"],["19-1","\"Hellfighters\"","","lZoaJun5L-I"],["20-2","\"SmokeBusters\"","","UKaPC6NfqUU"],["21-1","\"Blackjack Brigade\"","","i5O1cPs_NQo"],["23-1","\"Prime Time\"","","l4jU6fMRXJI"],["23-2","","","_hlEqJsRdC4"],["24-1","\"Two 4 One\"","","pB__4xdfWYQ"],["24-3","\"Code Red\"","","yqK66ys5gM8"]];
+document.getElementById('rc').innerHTML=RC.map(r=>`<div><b>${/^\d\d-\d$/.test(r[0])?'Class '+esc(r[0]):esc(r[0])}${r[1]?' '+esc(r[1]):''}</b><span>${esc(r[2])}</span>${r[3]?`<a class="vl" href="https://www.youtube.com/watch?v=${esc(r[3])}" target="_blank" rel="noopener">Watch the class video</a>`:''}</div>`).join('');
 document.getElementById('conv').innerHTML=C.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('');
 }
 

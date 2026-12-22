@@ -29,6 +29,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Helve
 #l2598-tl .tabs a{flex:none;color:#fff;text-decoration:none;font:600 16px Barlow,sans-serif;padding:12px 14px;min-height:44px;border-bottom:3px solid transparent}
 #l2598-tl .tabs a.sh{color:var(--gold)}
 #l2598-tl .sharebtn{display:inline-block;background:var(--gold);color:#14213D;font:700 18px "Barlow Condensed",sans-serif;text-decoration:none;border-radius:24px;padding:11px 24px;min-height:44px;margin:0 12px 8px 0}
+#l2598-tl section[data-view][hidden]{display:none!important}
+#l2598-tl .tabs a.on{border-bottom-color:var(--gold)}
 #l2598-tl .tabs a:hover,#l2598-tl .tabs a:focus-visible{border-bottom-color:var(--gold);outline:none}
 html{scroll-padding-top:47px}
 #l2598-tl .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
@@ -101,7 +103,7 @@ html{scroll-padding-top:47px}
 </div></section>
 
 <nav class="tabs" aria-label="Sections"><div class="wrap"><a href="#timeline">Timeline</a><a href="#fallen-sec">Our fallen</a><a href="#presidents">Our presidents</a><a href="#charter">Charter members</a><a href="#conventions">IAFF conventions</a><a href="share/" class="sh">Share your history</a></div></nav>
-<section class="band" id="timeline"><div class="wrap">
+<section class="band" id="timeline" data-view><div class="wrap">
 <div class="chips" id="chips">
 <button data-f="all" aria-pressed="true">Everything</button>
 <button data-f="u" aria-pressed="false">Local 2598</button>
@@ -115,22 +117,22 @@ html{scroll-padding-top:47px}
 </div></section>
 
 <dialog id="lb"><button id="lbx">Close</button><div id="lbi"></div><p id="lbc"></p></dialog>
-<section class="band fallen" id="fallen-sec"><div class="wrap">
+<section class="band fallen" id="fallen-sec" data-view><div class="wrap">
 <h2>Our fallen</h2>
 <p class="lede">We honor every member lost in the line of duty, on the fireground and to the illnesses and injuries this job carries.</p>
 <div class="roll" id="fallen"></div>
 <p class="help">If you or someone you know is struggling, call or text 988. Help is there any time, day or night.</p>
 </div></section>
-<section class="band pres" id="presidents"><div class="wrap">
+<section class="band pres" id="presidents" data-view><div class="wrap">
 <h2>Our presidents</h2>
 <div class="roll" id="roll"></div>
 </div></section>
-<section class="band charter" id="charter"><div class="wrap">
+<section class="band charter" id="charter" data-view><div class="wrap">
 <h2>Our charter members</h2>
 <p class="lede">The 49 firefighters who signed the charter roster when the IAFF chartered Local 2598 on September 14, 1977.</p>
 <div class="names"><div>Stephen D. Adams</div><div>William C. Atkins Jr.</div><div>Wayne Ayers</div><div>Joseph R. Bailey</div><div>Roy A. Berry</div><div>John J. Bethel</div><div>Michael W. Bishop</div><div>A. Richard Cayer</div><div>Scott S. Davis</div><div>Joseph S. Dofflemyer</div><div>Stephen D. Dove</div><div>Steven W. Gilbert</div><div>Joseph E. Grove</div><div>Robert R. Hall</div><div>Joe V. Hamner</div><div>Dennis A. Harstad</div><div>Michael R. Hill</div><div>Robert W. Holman</div><div>Lawrence N. Hunsberger</div><div>Lawrence LaChance</div><div>Ernest H. Little</div><div>Claude L. Longerbeam</div><div>Kevin S. Lunsford</div><div>Thomas E. Maguire</div><div>David McIntosh</div><div>Edward J. McNiece Jr.</div><div>Ray D. Mitchell</div><div>Ned W. Overton</div><div>John J. Pauline</div><div>George A. Pendergraph Jr.</div><div>Donald D. Phillips</div><div>Edward A. Rahl</div><div>Dennis F. Rust</div><div>Thomas J. Schwartz</div><div>Otis Sexton</div><div>Jerry A. Shephard</div><div>Stephen A. Simmons</div><div>Michael V. Simpson</div><div>Richard D. "Ace" Simpson</div><div>Douglas C. Snably</div><div>William C. Spicer</div><div>Allan D. Stephens</div><div>James C. Tanner</div><div>Thomas Taylor</div><div>Darrell L. Thompson</div><div>Claude C. Twombly</div><div>Lawrence E. Vincent</div><div>Raymond G. Whitmore</div><div>William L. Yowell Jr.</div></div>
 </div></section>
-<section class="band pres" id="conventions"><div class="wrap">
+<section class="band pres" id="conventions" data-view><div class="wrap">
 <h2>IAFF conventions</h2>
 <p class="lede" style="margin:0 0 18px;max-width:60ch">Since our charter, Local 2598 has sent delegates to IAFF conventions, where firefighters from across North America set the union's course.</p>
 <div class="roll" id="conv"></div>
@@ -249,6 +251,10 @@ document.getElementById('roll').innerHTML=P.map(p=>`<div><b>${esc(p[0])}</b><spa
 const C=[["Las Vegas, Nevada", "34th Convention, 1978"], ["Toronto, Ontario", "35th Convention, 1980"], ["Chicago, Illinois", "36th Convention, 1982"], ["Cincinnati, Ohio", "37th Convention, 1984"], ["Las Vegas, Nevada", "38th Convention, 1986"], ["Miami Beach, Florida", "39th Convention, 1988"], ["St. Louis, Missouri", "40th Convention, 1990"], ["Vancouver, British Columbia", "41st Convention, 1992"], ["Detroit, Michigan", "42nd Convention, 1994"], ["Honolulu, Hawaii", "43rd Convention, 1996"], ["Lake Buena Vista, Florida", "44th Convention, 1998"], ["Chicago, Illinois", "45th Convention, 2000"], ["Las Vegas, Nevada", "46th Convention, 2002"], ["Boston, Massachusetts", "47th Convention, 2004"], ["Toronto, Ontario", "48th Convention, 2006"], ["Las Vegas, Nevada", "49th Convention, 2008"], ["San Diego, California", "50th Convention, 2010"], ["Philadelphia, Pennsylvania", "51st Convention, 2012"], ["Cincinnati, Ohio", "52nd Convention, 2014"], ["Las Vegas, Nevada", "53rd Convention, 2016"], ["Seattle, Washington", "54th Convention, 2018"], ["Held online", "55th Convention, 2021"], ["Ottawa, Ontario", "56th Convention, 2022"], ["Boston, Massachusetts", "57th Convention, 2024"], ["Arlington, Texas", "58th Convention, 2026"]];
 document.getElementById('conv').innerHTML=C.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('');
 }
+
+{const views=[...document.querySelectorAll('#l2598-tl section[data-view]')],tabs=[...document.querySelectorAll('#l2598-tl .tabs a[href^="#"]')];
+const show=(top)=>{const h=(location.hash||'#timeline').slice(1);const v=views.find(x=>x.id===h)||views[0];views.forEach(x=>x.hidden=x!==v);tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v.id));if(top){const n=document.querySelector('#l2598-tl .tabs');const y=n?n.getBoundingClientRect().top+scrollY:0;if(scrollY>y)scrollTo(0,y)}};
+addEventListener('hashchange',()=>show(true));show(false);}
 </script>
 
 </body>

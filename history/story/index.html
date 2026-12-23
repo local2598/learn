@@ -26,6 +26,9 @@ p{margin:0 0 14px}
 .lead{font-size:19px}
 .steps{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:10px}
 .steps li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:10px;padding:12px 14px}
+.steps ul.opts{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
+.steps ul.opts li{display:list-item;background:none;padding:0}
+.steps ul.opts b{display:inline;width:auto;height:auto;border-radius:0;background:none;color:var(--head);font:600 18px Barlow,sans-serif}
 .steps b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#14213D;display:grid;place-items:center;font:800 18px "Barlow Condensed",sans-serif}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.3px;min-height:54px;padding:0 26px;border-radius:28px;border:0;cursor:pointer;background:var(--gold);color:#14213D;text-decoration:none}
 .btn.alt{background:transparent;color:var(--head);border:2px solid var(--line)}
@@ -95,11 +98,12 @@ input[type=text],input[type=email],input[type=tel]{width:100%;font:18px Barlow,s
   <p class="lead">In 2027 Local 2598 turns 50. We're collecting stories from retirees and members so the next generation knows where this union came from.</p>
   <ol class="steps">
     <li><b>1</b><span>Tell us a little about yourself.</span></li>
-    <li><b>2</b><span>We'll show you one question at a time. Answer by video, by voice only, or by uploading a video you already have.</span></li>
+    <li><b>2</b><span>We'll show you one question at a time. For each one, you have three ways to answer:
+      <ul class="opts"><li><b>Record a video</b> right here on this page.</li><li><b>Record your voice only</b> right here, with no camera.</li><li><b>Upload a video</b> you already filmed on your phone or camera.</li></ul></span></li>
     <li><b>3</b><span>Skip any question you like. A few minutes per answer is plenty.</span></li>
     <li><b>4</b><span>Need a break? Stop anytime. Every answer you've sent is saved. Come back to this same link, enter the same email or phone number, and you'll pick up right where you left off.</span></li>
   </ol>
-  <p class="small">Works on a phone, tablet or computer. Find a quiet spot with good light, and keep this page open until your answers finish sending.</p>
+  <p class="small">Works on a phone, tablet or computer. If you're recording video, find a quiet spot with good light in front of you, like facing a window. Keep this page open until your answers finish sending.</p>
   <div class="banner info" id="backBox" hidden><b id="backHead">Welcome back</b><br><span id="backMsg"></span>
     <div class="btns" style="margin-top:10px"><button class="btn" id="resumeBtn" type="button">Pick up where I left off</button><button class="linkish" id="freshBtn" type="button">Start over as someone else</button></div></div>
   <div class="btns" id="startBtns"><button class="btn" id="goAbout" type="button">Let's get started</button></div>
@@ -129,9 +133,9 @@ input[type=text],input[type=email],input[type=tel]{width:100%;font:18px Barlow,s
 
   <div id="pick">
     <div class="choices">
-      <button class="choice" type="button" data-mode="video"><b>Record a video</b><span>Use your camera</span></button>
-      <button class="choice" type="button" data-mode="audio"><b>Record my voice</b><span>No camera, just talk</span></button>
-      <button class="choice" type="button" data-mode="file"><b>Upload a video</b><span>One you already recorded</span></button>
+      <button class="choice" type="button" data-mode="video"><b>Record a video</b><span>Use your camera on this page</span></button>
+      <button class="choice" type="button" data-mode="audio"><b>Record my voice</b><span>Audio only, no camera</span></button>
+      <button class="choice" type="button" data-mode="file"><b>Upload a video</b><span>One you already filmed</span></button>
     </div>
     <input type="file" id="fileIn" accept="video/*,audio/*" hidden>
     <div class="btns"><button class="linkish" type="button" id="skipBtn">Skip this question</button><button class="linkish" type="button" id="backBtn">Previous question</button></div>
@@ -201,7 +205,7 @@ function loadState() { try { return JSON.parse(localStorage.getItem(KEY) || "nul
 function clearState() { try { localStorage.removeItem(KEY); } catch (e) {} }
 function nextOpen(from) { for (let i = from; i < QS.length; i++) if (!answered.has(i)) return i; return Math.min(from, QS.length - 1); }
 
-if (INTRO_VIDEO) { $("introVid").src = INTRO_VIDEO; $("introBox").hidden = false; }
+if (INTRO_VIDEO) { $("introVid").src = INTRO_VIDEO + "?v=2"; $("introBox").hidden = false; }
 if (!code) $("codeBox").hidden = false;
 const saved = loadState();
 if (saved && saved.person && saved.person.name) {

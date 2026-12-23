@@ -99,7 +99,9 @@ input[type=text],input[type=email],input[type=tel]{width:100%;font:18px Barlow,s
     <li><b>3</b><span>Skip any question you like. A few minutes per answer is plenty.</span></li>
   </ol>
   <p class="small">Works on a phone, tablet or computer. Find a quiet spot with good light, and keep this page open until your answers finish sending.</p>
-  <div class="btns"><button class="btn" id="goAbout" type="button">Let's get started</button></div>
+  <div class="banner info" id="backBox" hidden><b id="backHead">Welcome back</b><br><span id="backMsg"></span>
+    <div class="btns" style="margin-top:10px"><button class="btn" id="resumeBtn" type="button">Pick up where I left off</button><button class="linkish" id="freshBtn" type="button">Start over as someone else</button></div></div>
+  <div class="btns" id="startBtns"><button class="btn" id="goAbout" type="button">Let's get started</button></div>
 </section>
 
 <!-- 2. About you -->
@@ -122,6 +124,7 @@ input[type=text],input[type=email],input[type=tel]{width:100%;font:18px Barlow,s
   <div class="qnum" id="qnum"></div>
   <p class="qtext" id="qtext"></p>
   <p class="qhint" id="qhint"></p>
+  <p class="banner info" id="already" hidden>You already answered this one. You can skip it, or add another answer.</p>
 
   <div id="pick">
     <div class="choices">
@@ -190,9 +193,34 @@ const sub = (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)).t
 const person = {};
 let qi = 0;
 const answers = []; // {qi, blob, kind, ext, mime, state, pct, el}
+const answered = new Set(); // question indexes already received by the Local
+const KEY = "l2598-story";
+function saveState() { try { localStorage.setItem(KEY, JSON.stringify({ person: person, qi: qi, answered: [...answered], code: code, t: Date.now() })); } catch (e) {} }
+function loadState() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
+function clearState() { try { localStorage.removeItem(KEY); } catch (e) {} }
+function nextOpen(from) { for (let i = from; i < QS.length; i++) if (!answered.has(i)) return i; return Math.min(from, QS.length - 1); }
 
 if (INTRO_VIDEO) { $("introVid").src = INTRO_VIDEO; $("introBox").hidden = false; }
 if (!code) $("codeBox").hidden = false;
+const saved = loadState();
+if (saved && saved.person && saved.person.name) {
+  if (!code && saved.code) { code = saved.code; $("codeBox").hidden = true; }
+  (saved.answered || []).forEach(i => answered.add(i));
+  $("backHead").textContent = "Welcome back, " + saved.person.name;
+  $("backMsg").textContent = answered.size ? `You've sent ${answered.size} answer${answered.size > 1 ? "s" : ""} so far. Pick up where you left off, or start fresh if this is someone else.` : "Pick up where you left off, or start fresh if this is someone else.";
+  $("backBox").hidden = false; $("startBtns").hidden = true;
+}
+$("resumeBtn").onclick = async () => {
+  Object.assign(person, saved.person);
+  ["name", "years", "email"].forEach(k => $(k).value = k === "email" ? person.contact : person[k]); $("perm").checked = !!person.permission;
+  await syncAnswered();
+  qi = nextOpen(0); drawQ(); show("vQ");
+};
+$("freshBtn").onclick = () => { clearState(); answered.clear(); $("backBox").hidden = true; $("startBtns").hidden = false; show("vAbout"); $("name").focus(); };
+async function syncAnswered() {
+  try { const r = await api({ action: "resume", contact: person.contact }); (r.answered || []).forEach(n => answered.add(n - 1)); } catch (e) {}
+  saveState();
+}
 
 async function api(body) {
   if (TEST && !SCRIPT_URL) return fakeApi(body);
@@ -206,6 +234,7 @@ const fakeStore = {};
 async function fakeApi(b) {
   await new Promise(r => setTimeout(r, 150));
   if (b.action === "check") { if (code.toLowerCase() !== "local2598") throw new Error("bad code"); return { ok: true }; }
+  if (b.action === "resume") return { ok: true, found: false, answered: [] };
   if (b.action === "start") { const id = "t" + Math.random(); fakeStore[id] = { size: b.size, got: 0 }; return { ok: true, id: id }; }
   if (b.action === "chunk") { const u = fakeStore[b.id]; u.got += Math.floor(b.data.length * 3 / 4); return { ok: true, done: u.got >= u.size - 3 }; }
 }
@@ -232,13 +261,18 @@ $("goQs").onclick = async () => {
   }
   btn.disabled = false; btn.textContent = "Continue to the questions";
   Object.assign(person, { name: n.value.trim(), years: y.value.trim(), contact: e.value.trim(), permission: p.checked });
-  qi = 0; drawQ(); show("vQ");
+  answered.clear(); await syncAnswered();
+  qi = nextOpen(0); drawQ(); show("vQ");
+  if (answered.size) { const b = $("already"); b.hidden = false; b.textContent = `Welcome back! We already have ${answered.size} of your answers, so we've skipped ahead to the next question.`; }
 };
 
 // ---------- Questions ----------
 function drawQ() {
   const q = QS[qi];
-  $("prog").innerHTML = QS.map((_, i) => `<i class="${i < qi ? "d" : i === qi ? "c" : ""}"></i>`).join("");
+  $("prog").innerHTML = QS.map((_, i) => `<i class="${i === qi ? "c" : answered.has(i) ? "d" : ""}"></i>`).join("");
+  $("already").hidden = !answered.has(qi);
+  $("already").textContent = "You already answered this one. You can skip it, or add another answer.";
+  saveState();
   $("qnum").textContent = `Question ${qi + 1} of ${QS.length}`;
   $("qtext").textContent = q[1];
   $("qhint").textContent = q[2]; $("qhint").hidden = !q[2];
@@ -369,6 +403,7 @@ async function pump() {
           bar.style.width = Math.round(Math.min(off + CHUNK, a.blob.size) / a.blob.size * 100) + "%";
         }
         a.state = "done"; st.textContent = "Sent"; st.className = "st ok"; bar.style.width = "100%";
+        answered.add(a.qi); saveState();
       } catch (err) {
         a.state = "fail"; st.innerHTML = ""; st.className = "st no";
         const t = document.createElement("button"); t.className = "linkish"; t.type = "button"; t.textContent = "Didn't send. Try again";
@@ -393,7 +428,7 @@ function updateDone() {
   $("doneHead").textContent = "Thank you, " + person.name + "!";
   $("doneMsg").textContent = `All ${sent} of your answers reached the Local. Your story is now part of our history.`;
 }
-$("moreBtn").onclick = () => { finished = false; qi = 0; drawQ(); show("vQ"); };
+$("moreBtn").onclick = () => { finished = false; qi = nextOpen(0); drawQ(); show("vQ"); };
 }
 </script>
 </body>

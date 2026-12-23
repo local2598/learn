@@ -51,6 +51,7 @@ function doPost(e) {
     if (req.website) return json({ ok: true }); // honeypot
     switch (req.action) {
       case 'check': return json({ ok: true });
+      case 'resume': return json(resume_(req, props));
       case 'start': return json(start_(req, props));
       case 'chunk': return json(chunk_(req));
       default: return json({ ok: false, error: 'Unknown action' });
@@ -66,13 +67,17 @@ function start_(req, props) {
   const who = clean_(req.name) || 'Unnamed';
   const sub = clean_(req.submission).slice(0, 40) || Utilities.getUuid().slice(0, 8);
   const parent = DriveApp.getFolderById(props.getProperty('FOLDER_ID'));
-  const folderName = who + ' (' + sub + ')';
-  const it = parent.getFoldersByName(folderName);
-  let folder;
-  if (it.hasNext()) folder = it.next();
-  else {
-    folder = parent.createFolder(folderName);
-    folder.createFile('About ' + who + '.txt', infoText_(req), MimeType.PLAIN_TEXT);
+  const ckey = contactKey_(req.email || req.phone);
+  let folder = ckey ? folderForContact_(ckey, req.email || req.phone, props) : null;
+  if (!folder) {
+    const folderName = who + ' (' + sub + ')';
+    const it = parent.getFoldersByName(folderName);
+    if (it.hasNext()) folder = it.next();
+    else {
+      folder = parent.createFolder(folderName);
+      folder.createFile('About ' + who + '.txt', infoText_(req), MimeType.PLAIN_TEXT);
+    }
+    if (ckey) props.setProperty(ckey, folder.getId());
   }
   const ext = String(req.ext || 'webm').replace(/[^a-z0-9]/gi, '').slice(0, 5) || 'webm';
   const qn = ('0' + (Number(req.qnum) || 0)).slice(-2);
@@ -113,6 +118,40 @@ function chunk_(req) {
     return { ok: true, done: true };
   }
   throw new Error('Drive stopped the upload (' + code + '). Please try that answer again.');
+}
+
+// A returning storyteller is matched by the email or phone they typed.
+function contactKey_(c) {
+  c = String(c || '').trim().toLowerCase();
+  if (!c) return '';
+  if (c.indexOf('@') < 0) { c = c.replace(/\D/g, ''); if (c.length === 11 && c[0] === '1') c = c.slice(1); }
+  if (c.length < 5) return '';
+  const d = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, c);
+  return 'C_' + d.slice(0, 12).map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join('');
+}
+
+function folderForContact_(ckey, contact, props) {
+  const id = props.getProperty(ckey);
+  if (id) { try { const f = DriveApp.getFolderById(id); if (!f.isTrashed()) return f; } catch (e) {} }
+  // Answers sent before this matching existed: find them through the log sheet.
+  const rows = SpreadsheetApp.openById(props.getProperty('SHEET_ID')).getSheets()[0].getDataRange().getValues();
+  for (let i = rows.length - 1; i >= 1; i--) {
+    if (contactKey_(rows[i][4]) === ckey || contactKey_(rows[i][5]) === ckey) {
+      const it = DriveApp.getFolderById(props.getProperty('FOLDER_ID')).getFoldersByName(clean_(rows[i][2]) + ' (' + rows[i][1] + ')');
+      if (it.hasNext()) { const f = it.next(); props.setProperty(ckey, f.getId()); return f; }
+    }
+  }
+  return null;
+}
+
+function resume_(req, props) {
+  const ckey = contactKey_(req.contact);
+  const folder = ckey ? folderForContact_(ckey, req.contact, props) : null;
+  if (!folder) return { ok: true, found: false, answered: [] };
+  const done = {};
+  const files = folder.getFiles();
+  while (files.hasNext()) { const m = /^(\d\d) /.exec(files.next().getName()); if (m) done[Number(m[1])] = true; }
+  return { ok: true, found: true, answered: Object.keys(done).map(Number).sort(function (a, b) { return a - b; }) };
 }
 
 function infoText_(req) {

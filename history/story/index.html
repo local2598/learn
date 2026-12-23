@@ -97,6 +97,7 @@ input[type=text],input[type=email],input[type=tel]{width:100%;font:18px Barlow,s
     <li><b>1</b><span>Tell us a little about yourself.</span></li>
     <li><b>2</b><span>We'll show you one question at a time. Answer by video, by voice only, or by uploading a video you already have.</span></li>
     <li><b>3</b><span>Skip any question you like. A few minutes per answer is plenty.</span></li>
+    <li><b>4</b><span>Need a break? Stop anytime. Every answer you've sent is saved. Come back to this same link, enter the same email or phone number, and you'll pick up right where you left off.</span></li>
   </ol>
   <p class="small">Works on a phone, tablet or computer. Find a quiet spot with good light, and keep this page open until your answers finish sending.</p>
   <div class="banner info" id="backBox" hidden><b id="backHead">Welcome back</b><br><span id="backMsg"></span>
@@ -110,7 +111,7 @@ input[type=text],input[type=email],input[type=tel]{width:100%;font:18px Barlow,s
   <div class="banner" id="aboutBanner" role="alert"></div>
   <div class="f" data-f><label for="name">Your name</label><input type="text" id="name" autocomplete="name"><span class="err">Please tell us your name.</span></div>
   <div class="f" data-f><label for="years">Years of service</label><span class="hint">For example, 1979 to 2008</span><input type="text" id="years"><span class="err">Please add your years of service.</span></div>
-  <div class="f" data-f><label for="email">Email or phone</label><span class="hint">So we can follow up or thank you. We won't share it.</span><input type="text" id="email" autocomplete="email"><span class="err">Please add an email or phone number.</span></div>
+  <div class="f" data-f><label for="email">Email or phone</label><span class="hint">So we can thank you, and so you can pick up where you left off if you come back later. We won't share it.</span><input type="text" id="email" autocomplete="email"><span class="err">Please add an email or phone number.</span></div>
   <div class="f" id="codeBox" data-f hidden><label for="code">Access code</label><span class="hint">It's in the message the Local sent you.</span><input type="text" id="code" autocomplete="off" autocapitalize="off"><span class="err">That code didn't work. Please check it and try again.</span></div>
   <input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
   <div class="check" data-f><input type="checkbox" id="perm"><label for="perm">I give Local 2598 permission to keep my recordings and use them in its history projects, such as the 50th anniversary, its website and member events.</label></div>
@@ -426,7 +427,7 @@ function updateDone() {
   if (pending()) { $("doneHead").textContent = "Sending your answers"; $("doneMsg").textContent = "Please keep this page open until every answer says Sent."; return; }
   if (failed) { $("doneHead").textContent = "Almost there"; $("doneMsg").textContent = `${failed} answer${failed > 1 ? "s" : ""} didn't send. Tap Try again below, or check your connection.`; return; }
   $("doneHead").textContent = "Thank you, " + person.name + "!";
-  $("doneMsg").textContent = `All ${sent} of your answers reached the Local. Your story is now part of our history.`;
+  $("doneMsg").textContent = `All ${sent} of your answers reached the Local. Your story is now part of our history. If you think of more later, come back to this same link and enter the same email or phone number.`;
 }
 $("moreBtn").onclick = () => { finished = false; qi = nextOpen(0); drawQ(); show("vQ"); };
 }

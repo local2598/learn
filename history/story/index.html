@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Tell your Local 2598 story</title>
+<link rel="icon" href="../../assets/seal.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0E1729);--ink:light-dark(#2D3748,#D5DCE8);--head:light-dark(#14213D,#ffffff);--soft:light-dark(#5A6577,#9AA6BB);--line:light-dark(#C9D0DC,#2E3C5C);--navy:#14213D;--gold:#F2A900;--card:light-dark(#EEF1F6,#18233B);--bad:light-dark(#B42318,#F08A7E);--good:light-dark(#1E7B45,#6FD39A);--rec:#D92D20}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Barlow,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;color:var(--head)}
+.hero{background:var(--navy);color:#fff;border-bottom:8px solid var(--gold);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.hero .row{display:flex;gap:16px;align-items:center}
+.hero img{width:64px;height:auto;flex:none}
+.hero h1{font-size:clamp(34px,6vw,48px);color:#fff}
+.hero p{margin:12px 0 0;color:#DCE2EC;max-width:60ch}
+h2{font-size:clamp(28px,5vw,38px);margin-bottom:12px}
+p{margin:0 0 14px}
+.lead{font-size:19px}
+.steps{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:10px;padding:12px 14px}
+.steps b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#14213D;display:grid;place-items:center;font:800 18px "Barlow Condensed",sans-serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.3px;min-height:54px;padding:0 26px;border-radius:28px;border:0;cursor:pointer;background:var(--gold);color:#14213D;text-decoration:none}
+.btn.alt{background:transparent;color:var(--head);border:2px solid var(--line)}
+.btn.rec{background:var(--rec);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,input:focus-visible,video:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.choice{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:16px;min-height:96px;cursor:pointer;font:16px Barlow,sans-serif}
+.choice b{font:800 22px "Barlow Condensed",sans-serif;color:var(--head)}
+.choice:hover{border-color:var(--gold)}
+.choice:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.f{display:grid;gap:6px;margin-bottom:16px}
+.f label{font-weight:600;color:var(--head)}
+.f .hint{color:var(--soft);font-size:16px;margin-top:-4px}
+input[type=text],input[type=email],input[type=tel]{width:100%;font:18px Barlow,sans-serif;padding:12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:52px}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:10px;padding:14px;margin-bottom:16px}
+.check input{width:26px;height:26px;flex:none;margin-top:2px;accent-color:var(--navy)}
+.check label{margin:0}
+.err{color:var(--bad);font-size:16px;display:none}
+.invalid .err{display:block}
+.invalid input{border-color:var(--bad)}
+.banner{display:none;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:17px}
+.banner.bad{display:block;background:light-dark(#FDECEA,#3A1E22);color:var(--bad)}
+.banner.info{display:block;background:var(--card)}
+.prog{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.prog i{width:22px;height:8px;border-radius:4px;background:var(--line)}
+.prog i.d{background:var(--gold)}.prog i.c{background:var(--head)}
+.qnum{color:var(--soft);font-weight:600;margin-bottom:6px}
+.qtext{font:700 clamp(26px,4.6vw,34px)/1.2 "Barlow Condensed",sans-serif;color:var(--head);margin:0 0 8px}
+.qhint{color:var(--soft);margin-bottom:6px}
+.stage{position:relative;background:#0b1426;border-radius:12px;overflow:hidden;margin:16px 0;aspect-ratio:4/3;max-height:62vh;display:grid;place-items:center}
+.stage video{width:100%;height:100%;object-fit:cover;display:block}
+.stage video.mirror{transform:scaleX(-1)}
+.stage .aud{color:#DCE2EC;text-align:center;padding:20px;font-size:20px}
+.stage .aud .mic{width:90px;height:90px;border-radius:50%;background:#1E2D4D;display:grid;place-items:center;margin:0 auto 14px;border:4px solid var(--gold)}
+.stage .aud .mic.live{animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(242,169,0,.25)}}
+@media (prefers-reduced-motion:reduce){.stage .aud .mic.live{animation:none}}
+.tag{position:absolute;top:12px;left:12px;background:rgba(14,23,41,.85);color:#fff;border-radius:16px;padding:4px 12px;font-weight:600;font-size:16px;display:none;align-items:center;gap:8px}
+.tag.on{display:inline-flex}
+.tag .dot{width:12px;height:12px;border-radius:50%;background:var(--rec)}
+.queue{background:var(--card);border-radius:12px;padding:12px 14px;margin-top:22px;font-size:16px}
+.queue h3{margin:0 0 6px;font:800 19px "Barlow Condensed",sans-serif;color:var(--head)}
+.queue ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.queue li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.ok{color:var(--good);font-weight:600}.no{color:var(--bad);font-weight:600}
+.small{font-size:15px;color:var(--soft)}
+.linkish{background:none;border:0;color:var(--head);text-decoration:underline;font:600 17px Barlow,sans-serif;cursor:pointer;padding:8px 0;min-height:44px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+  <div class="row"><img src="../../assets/seal.png" alt="Local 2598 seal"><h1>Tell your story</h1></div>
+  <p>Help us record the history of the Prince William Professional Fire Fighters, IAFF Local 2598, in the words of the people who lived it.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<!-- 1. Welcome -->
+<section id="vWelcome">
+  <div id="introBox" hidden><div class="stage"><video id="introVid" controls playsinline preload="metadata"></video></div></div>
+  <h2>Thank you for being part of our 50th</h2>
+  <p class="lead">In 2027 Local 2598 turns 50. We're collecting stories from retirees and members so the next generation knows where this union came from.</p>
+  <ol class="steps">
+    <li><b>1</b><span>Tell us a little about yourself.</span></li>
+    <li><b>2</b><span>We'll show you one question at a time. Answer by video, by voice only, or by uploading a video you already have.</span></li>
+    <li><b>3</b><span>Skip any question you like. A few minutes per answer is plenty.</span></li>
+  </ol>
+  <p class="small">Works on a phone, tablet or computer. Find a quiet spot with good light, and keep this page open until your answers finish sending.</p>
+  <div class="btns"><button class="btn" id="goAbout" type="button">Let's get started</button></div>
+</section>
+
+<!-- 2. About you -->
+<section id="vAbout" hidden>
+  <h2>About you</h2>
+  <div class="banner" id="aboutBanner" role="alert"></div>
+  <div class="f" data-f><label for="name">Your name</label><input type="text" id="name" autocomplete="name"><span class="err">Please tell us your name.</span></div>
+  <div class="f" data-f><label for="years">Years of service</label><span class="hint">For example, 1979 to 2008</span><input type="text" id="years"><span class="err">Please add your years of service.</span></div>
+  <div class="f" data-f><label for="email">Email or phone</label><span class="hint">So we can follow up or thank you. We won't share it.</span><input type="text" id="email" autocomplete="email"><span class="err">Please add an email or phone number.</span></div>
+  <div class="f" id="codeBox" data-f hidden><label for="code">Access code</label><span class="hint">It's in the message the Local sent you.</span><input type="text" id="code" autocomplete="off" autocapitalize="off"><span class="err">That code didn't work. Please check it and try again.</span></div>
+  <input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  <div class="check" data-f><input type="checkbox" id="perm"><label for="perm">I give Local 2598 permission to keep my recordings and use them in its history projects, such as the 50th anniversary, its website and member events.</label></div>
+  <div class="err" id="permErr" style="margin:-8px 0 16px">Please check the box so we can use your story.</div>
+  <div class="btns"><button class="btn" id="goQs" type="button">Continue to the questions</button></div>
+</section>
+
+<!-- 3. Question -->
+<section id="vQ" hidden>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+  <div class="qnum" id="qnum"></div>
+  <p class="qtext" id="qtext"></p>
+  <p class="qhint" id="qhint"></p>
+
+  <div id="pick">
+    <div class="choices">
+      <button class="choice" type="button" data-mode="video"><b>Record a video</b><span>Use your camera</span></button>
+      <button class="choice" type="button" data-mode="audio"><b>Record my voice</b><span>No camera, just talk</span></button>
+      <button class="choice" type="button" data-mode="file"><b>Upload a video</b><span>One you already recorded</span></button>
+    </div>
+    <input type="file" id="fileIn" accept="video/*,audio/*" hidden>
+    <div class="btns"><button class="linkish" type="button" id="skipBtn">Skip this question</button><button class="linkish" type="button" id="backBtn">Previous question</button></div>
+  </div>
+
+  <div id="recBox" hidden>
+    <div class="banner" id="recBanner" role="alert"></div>
+    <div class="stage" id="stage">
+      <span class="tag" id="tag"><span class="dot"></span><span id="clock">0:00</span></span>
+      <video id="live" class="mirror" playsinline muted autoplay></video>
+      <video id="play" playsinline controls hidden></video>
+      <div class="aud" id="audView" hidden><div class="mic" id="mic"><svg width="40" height="40" viewBox="0 0 24 24" fill="#F2A900" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg></div><span id="audMsg">Tap Start when you're ready.</span></div>
+    </div>
+    <audio id="playAud" controls hidden style="width:100%;margin-bottom:12px"></audio>
+    <div class="btns" id="ctlIdle"><button class="btn rec" type="button" id="startBtn">Start recording</button><button class="btn alt" type="button" id="cancelBtn">Cancel</button></div>
+    <div class="btns" id="ctlRec" hidden><button class="btn rec" type="button" id="stopBtn">Stop</button></div>
+    <div class="btns" id="ctlDone" hidden><button class="btn" type="button" id="useBtn">Use this answer</button><button class="btn alt" type="button" id="againBtn">Record again</button></div>
+  </div>
+</section>
+
+<!-- 4. Finish -->
+<section id="vDone" hidden tabindex="-1">
+  <h2 id="doneHead">Sending your answers</h2>
+  <p class="lead" id="doneMsg">Please keep this page open until every answer says Sent.</p>
+  <div class="btns" id="doneBtns" hidden><button class="btn alt" type="button" id="moreBtn">Go back and answer more</button></div>
+</section>
+
+<div class="queue" id="queue" hidden aria-live="polite"><h3>Your answers</h3><ul id="qlist"></ul></div>
+<p class="small" style="margin-top:28px">Questions or trouble with this page? Reach out to any Local 2598 officer and we'll help.</p>
+</div></main>
+
+<script>
+{
+// ---------- Settings ----------
+const SCRIPT_URL = ""; // paste the Apps Script /exec URL here
+const INTRO_VIDEO = ""; // optional: URL of a short welcome video from the President
+const CHUNK = 4 * 1024 * 1024; // must be a multiple of 256 KB
+const QS = [
+  ["Getting started", "Tell us your name, when you were hired, and what brought you to the fire service.", ""],
+  ["Recruit school", "What do you remember about recruit school and your first station?", "Who was in your class? Who were your first officers?"],
+  ["Back then", "What was the job like when you started?", "Think about the trucks, the gear, the stations and the crews."],
+  ["A call you remember", "Is there a call you'll never forget?", "Share as much or as little as you're comfortable with, and please leave out patients' names."],
+  ["Mentors", "Who took you under their wing, and what did they teach you?", ""],
+  ["Firehouse stories", "What's a firehouse story that still makes you laugh?", ""],
+  ["The union", "How did you get involved with Local 2598, and what did the union mean to you?", ""],
+  ["Making a difference", "What did the Local accomplish that made a real difference for members?", ""],
+  ["Changes", "What changed the most over your career?", ""],
+  ["Advice", "What advice would you give someone starting out in Prince William today?", ""],
+  ["Anything else", "Is there anything else you'd like the members to know?", ""]
+];
+
+// ---------- Helpers ----------
+const $ = id => document.getElementById(id);
+const views = ["vWelcome", "vAbout", "vQ", "vDone"];
+const show = v => { views.forEach(x => $(x).hidden = x !== v); window.scrollTo(0, 0); };
+const params = new URLSearchParams(location.search);
+const TEST = params.get("test") === "1";
+let code = (params.get("code") || params.get("k") || "").trim();
+const sub = (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)).toUpperCase();
+const person = {};
+let qi = 0;
+const answers = []; // {qi, blob, kind, ext, mime, state, pct, el}
+
+if (INTRO_VIDEO) { $("introVid").src = INTRO_VIDEO; $("introBox").hidden = false; }
+if (!code) $("codeBox").hidden = false;
+
+async function api(body) {
+  if (TEST && !SCRIPT_URL) return fakeApi(body);
+  const res = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ code: code }, body)) });
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.error || "Something went wrong.");
+  return out;
+}
+// In test mode with no backend, pretend to upload so the page can be tried end to end.
+const fakeStore = {};
+async function fakeApi(b) {
+  await new Promise(r => setTimeout(r, 150));
+  if (b.action === "check") { if (code.toLowerCase() !== "local2598") throw new Error("bad code"); return { ok: true }; }
+  if (b.action === "start") { const id = "t" + Math.random(); fakeStore[id] = { size: b.size, got: 0 }; return { ok: true, id: id }; }
+  if (b.action === "chunk") { const u = fakeStore[b.id]; u.got += Math.floor(b.data.length * 3 / 4); return { ok: true, done: u.got >= u.size - 3 }; }
+}
+
+// ---------- Welcome / About ----------
+$("goAbout").onclick = () => { show("vAbout"); $("name").focus(); };
+function bad(el, isBad) { el.closest("[data-f]").classList.toggle("invalid", isBad); return isBad; }
+$("goQs").onclick = async () => {
+  const n = $("name"), y = $("years"), e = $("email"), p = $("perm");
+  let first = null;
+  [[n, n.value.trim().length < 2], [y, y.value.trim().length < 2], [e, e.value.trim().length < 5]].forEach(([el, b]) => { if (bad(el, b) && !first) first = el; });
+  $("permErr").style.display = p.checked ? "none" : "block";
+  if (!p.checked && !first) first = p;
+  if (!$("codeBox").hidden) { code = $("code").value.trim(); if (!code) { bad($("code"), true); first = first || $("code"); } }
+  if (first) { first.focus(); return; }
+  if (!SCRIPT_URL && !TEST) { const b = $("aboutBanner"); b.className = "banner bad"; b.textContent = "This page isn't connected yet. Please check back soon."; return; }
+  const btn = $("goQs"); btn.disabled = true; btn.textContent = "Checking...";
+  try {
+    await api({ action: "check", website: $("website").value });
+    if (!$("codeBox").hidden) bad($("code"), false);
+  } catch (err) {
+    btn.disabled = false; btn.textContent = "Continue to the questions";
+    $("codeBox").hidden = false; bad($("code"), true); $("code").focus(); return;
+  }
+  btn.disabled = false; btn.textContent = "Continue to the questions";
+  Object.assign(person, { name: n.value.trim(), years: y.value.trim(), contact: e.value.trim(), permission: p.checked });
+  qi = 0; drawQ(); show("vQ");
+};
+
+// ---------- Questions ----------
+function drawQ() {
+  const q = QS[qi];
+  $("prog").innerHTML = QS.map((_, i) => `<i class="${i < qi ? "d" : i === qi ? "c" : ""}"></i>`).join("");
+  $("qnum").textContent = `Question ${qi + 1} of ${QS.length}`;
+  $("qtext").textContent = q[1];
+  $("qhint").textContent = q[2]; $("qhint").hidden = !q[2];
+  $("backBtn").hidden = qi === 0;
+  $("skipBtn").textContent = qi === QS.length - 1 ? "I'm finished" : "Skip this question";
+  $("pick").hidden = false; $("recBox").hidden = true;
+}
+function nextQ() { if (qi < QS.length - 1) { qi++; drawQ(); window.scrollTo(0, 0); } else finish(); }
+$("skipBtn").onclick = nextQ;
+$("backBtn").onclick = () => { if (qi > 0) { qi--; drawQ(); } };
+document.querySelectorAll(".choice").forEach(b => b.onclick = () => {
+  const m = b.dataset.mode;
+  if (m === "file") { $("fileIn").value = ""; $("fileIn").click(); }
+  else openRecorder(m);
+});
+$("fileIn").onchange = () => {
+  const f = $("fileIn").files[0]; if (!f) return;
+  const ext = (f.name.split(".").pop() || "mp4").toLowerCase();
+  addAnswer(f, f.type.startsWith("audio") ? "Uploaded audio" : "Uploaded video", ext, f.type || "video/mp4");
+  nextQ();
+};
+
+// ---------- Recorder ----------
+let stream = null, rec = null, chunks = [], recMode = "video", recMime = "", tick = null, t0 = 0, lastBlob = null;
+function pickMime(kind) {
+  const list = kind === "video"
+    ? ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"]
+    : ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus"];
+  if (!window.MediaRecorder) return null;
+  for (const m of list) { try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (e) {} }
+  return "";
+}
+function setCtl(which) { ["ctlIdle", "ctlRec", "ctlDone"].forEach(x => $(x).hidden = x !== which); }
+function stopStream() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } }
+async function openRecorder(mode) {
+  recMode = mode; lastBlob = null;
+  $("pick").hidden = true; $("recBox").hidden = false; $("recBanner").className = "banner";
+  $("play").hidden = true; $("playAud").hidden = true; $("tag").classList.remove("on");
+  $("live").hidden = mode !== "video"; $("audView").hidden = mode === "video";
+  $("stage").style.aspectRatio = mode === "video" ? "4/3" : "auto";
+  $("audMsg").textContent = "Tap Start when you're ready."; $("mic").classList.remove("live");
+  setCtl("ctlIdle"); $("startBtn").disabled = true;
+  if (pickMime(mode) === null || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    return recFail("This browser can't record here. Try Chrome or Safari, or go back and choose Upload a video.");
+  }
+  try {
+    stream = await navigator.mediaDevices.getUserMedia(mode === "video"
+      ? { video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } }, audio: { echoCancellation: true, noiseSuppression: true } }
+      : { audio: { echoCancellation: true, noiseSuppression: true } });
+  } catch (err) {
+    return recFail(err && err.name === "NotAllowedError"
+      ? "Your " + (mode === "video" ? "camera and microphone are" : "microphone is") + " blocked. Allow access in your browser settings, then try again. Or go back and choose Upload a video."
+      : "We couldn't find a " + (mode === "video" ? "camera" : "microphone") + ". Go back and try another option.");
+  }
+  if (mode === "video") { $("live").srcObject = stream; try { await $("live").play(); } catch (e) {} }
+  $("startBtn").disabled = false; $("startBtn").focus();
+}
+function recFail(msg) { const b = $("recBanner"); b.className = "banner bad"; b.textContent = msg; $("startBtn").disabled = true; }
+$("startBtn").onclick = () => {
+  recMime = pickMime(recMode);
+  const opts = recMime ? { mimeType: recMime } : {};
+  if (recMode === "video") opts.videoBitsPerSecond = 2500000; else opts.audioBitsPerSecond = 128000;
+  try { rec = new MediaRecorder(stream, opts); } catch (e) { rec = new MediaRecorder(stream); }
+  chunks = [];
+  rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const type = (rec.mimeType || recMime || (recMode === "video" ? "video/webm" : "audio/webm")).split(";")[0];
+    lastBlob = new Blob(chunks, { type: type });
+    const url = URL.createObjectURL(lastBlob);
+    if (recMode === "video") { $("live").hidden = true; $("play").src = url; $("play").hidden = false; }
+    else { $("audMsg").textContent = "Listen back below."; $("mic").classList.remove("live"); $("playAud").src = url; $("playAud").hidden = false; }
+    stopStream(); setCtl("ctlDone"); $("useBtn").focus();
+  };
+  rec.start(1000);
+  t0 = Date.now(); $("tag").classList.add("on"); $("clock").textContent = "0:00";
+  tick = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $("clock").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }, 500);
+  if (recMode === "audio") { $("audMsg").textContent = "Recording. Tap Stop when you're done."; $("mic").classList.add("live"); }
+  setCtl("ctlRec"); $("stopBtn").focus();
+};
+$("stopBtn").onclick = () => { clearInterval(tick); $("tag").classList.remove("on"); if (rec && rec.state !== "inactive") rec.stop(); };
+$("againBtn").onclick = () => openRecorder(recMode);
+$("cancelBtn").onclick = () => { stopStream(); $("recBox").hidden = true; $("pick").hidden = false; };
+$("useBtn").onclick = () => {
+  if (!lastBlob || !lastBlob.size) return;
+  const ext = /mp4/.test(lastBlob.type) ? (recMode === "video" ? "mp4" : "m4a") : (/ogg/.test(lastBlob.type) ? "ogg" : "webm");
+  addAnswer(lastBlob, recMode === "video" ? "Video" : "Voice", ext, lastBlob.type);
+  $("play").removeAttribute("src"); $("playAud").removeAttribute("src");
+  nextQ();
+};
+
+// ---------- Upload queue ----------
+function addAnswer(blob, kind, ext, mime) {
+  const li = document.createElement("li");
+  li.innerHTML = `<span></span><span class="st">Waiting</span><span class="bar"><span></span></span>`;
+  li.firstChild.textContent = `${qi + 1}. ${QS[qi][0]} (${kind.toLowerCase()})`;
+  $("qlist").appendChild(li); $("queue").hidden = false;
+  answers.push({ qi: qi, blob: blob, kind: kind, ext: ext, mime: mime || "application/octet-stream", state: "wait", el: li });
+  pump();
+}
+let busy = false;
+function b64(buf) {
+  let s = ""; const u = new Uint8Array(buf), step = 0x8000;
+  for (let i = 0; i < u.length; i += step) s += String.fromCharCode.apply(null, u.subarray(i, i + step));
+  return btoa(s);
+}
+async function withRetry(fn) {
+  let last;
+  for (let i = 0; i < 4; i++) { try { return await fn(); } catch (e) { last = e; await new Promise(r => setTimeout(r, 1500 * (i + 1))); } }
+  throw last;
+}
+async function pump() {
+  if (busy) return; busy = true;
+  try {
+    for (const a of answers) {
+      if (a.state !== "wait") continue;
+      const st = a.el.querySelector(".st"), bar = a.el.querySelector(".bar span");
+      a.state = "up"; st.textContent = "Sending"; st.className = "st";
+      try {
+        const q = QS[a.qi];
+        const s = await withRetry(() => api({ action: "start", submission: sub, name: person.name, years: person.years,
+          email: /@/.test(person.contact) ? person.contact : "", phone: /@/.test(person.contact) ? "" : person.contact,
+          permission: person.permission, info: true, qnum: a.qi + 1, qshort: q[0], question: q[1], kind: a.kind,
+          ext: a.ext, mime: a.mime, size: a.blob.size }));
+        for (let off = 0; off < a.blob.size; off += CHUNK) {
+          const piece = a.blob.slice(off, Math.min(off + CHUNK, a.blob.size));
+          const data = b64(await piece.arrayBuffer());
+          await withRetry(() => api({ action: "chunk", id: s.id, offset: off, data: data }));
+          bar.style.width = Math.round(Math.min(off + CHUNK, a.blob.size) / a.blob.size * 100) + "%";
+        }
+        a.state = "done"; st.textContent = "Sent"; st.className = "st ok"; bar.style.width = "100%";
+      } catch (err) {
+        a.state = "fail"; st.innerHTML = ""; st.className = "st no";
+        const t = document.createElement("button"); t.className = "linkish"; t.type = "button"; t.textContent = "Didn't send. Try again";
+        t.onclick = () => { a.state = "wait"; pump(); }; st.appendChild(t);
+      }
+    }
+  } finally { busy = false; updateDone(); }
+}
+function pending() { return answers.some(a => a.state === "wait" || a.state === "up"); }
+window.addEventListener("beforeunload", e => { if (pending()) { e.preventDefault(); e.returnValue = ""; } });
+
+// ---------- Finish ----------
+let finished = false;
+function finish() { finished = true; show("vDone"); $("vDone").focus(); updateDone(); }
+function updateDone() {
+  if (!finished) return;
+  const sent = answers.filter(a => a.state === "done").length, failed = answers.filter(a => a.state === "fail").length;
+  $("doneBtns").hidden = false;
+  if (!answers.length) { $("doneHead").textContent = "No answers yet"; $("doneMsg").textContent = "Go back and record at least one answer whenever you're ready."; return; }
+  if (pending()) { $("doneHead").textContent = "Sending your answers"; $("doneMsg").textContent = "Please keep this page open until every answer says Sent."; return; }
+  if (failed) { $("doneHead").textContent = "Almost there"; $("doneMsg").textContent = `${failed} answer${failed > 1 ? "s" : ""} didn't send. Tap Try again below, or check your connection.`; return; }
+  $("doneHead").textContent = "Thank you, " + person.name + "!";
+  $("doneMsg").textContent = `All ${sent} of your answers reached the Local. Your story is now part of our history.`;
+}
+$("moreBtn").onclick = () => { finished = false; qi = 0; drawQ(); show("vQ"); };
+}
+</script>
+</body>
+</html>

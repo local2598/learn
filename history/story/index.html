@@ -90,7 +90,7 @@ input[type=text],input[type=email],input[type=tel]{width:100%;font:18px Barlow,s
 
 <!-- 1. Welcome -->
 <section id="vWelcome">
-  <div id="introBox" hidden><div class="stage"><video id="introVid" controls playsinline preload="metadata"></video></div></div>
+  <div id="introBox" hidden><div class="stage" style="aspect-ratio:16/9"><video id="introVid" controls playsinline preload="metadata" poster="welcome-poster.jpg" style="object-fit:contain"></video></div><p class="small" style="margin-top:-6px">A welcome from Local 2598 President Mitch Nason</p></div>
   <h2>Thank you for being part of our 50th</h2>
   <p class="lead">In 2027 Local 2598 turns 50. We're collecting stories from retirees and members so the next generation knows where this union came from.</p>
   <ol class="steps">
@@ -163,7 +163,7 @@ input[type=text],input[type=email],input[type=tel]{width:100%;font:18px Barlow,s
 {
 // ---------- Settings ----------
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzttOWDBNNe5HP2VD8Ey84s6WfDFjUr8v0tHVlvoQToHcSh_d2ucjAOuksniQOysgex/exec";
-const INTRO_VIDEO = ""; // optional: URL of a short welcome video from the President
+const INTRO_VIDEO = "welcome.mp4"; // short welcome video from the President
 const CHUNK = 4 * 1024 * 1024; // must be a multiple of 256 KB
 const QS = [
   ["Getting started", "Tell us your name, when you were hired, and what brought you to the fire service.", ""],

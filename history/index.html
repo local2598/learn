@@ -56,7 +56,7 @@ html{scroll-padding-top:47px}
 #l2598-tl li.u .tag{color:light-dark(#9a6a00,var(--gold))}#l2598-tl li.f .tag{color:var(--head)}#l2598-tl li.i .tag{color:var(--cut)}
 #l2598-tl .about{font-style:italic}
 #l2598-tl .vl{display:inline-block;margin-top:8px;font-weight:600;font-size:15px;color:var(--head);text-underline-offset:3px}
-#l2598-tl .card p.cap{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--ink)}
+#l2598-tl .card p.cap{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--ink);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;cursor:pointer}
 #l2598-tl .card p.cr{margin:2px 0 0;font-size:13px;font-style:italic}
 #l2598-tl .card p+.clip{margin-top:16px}
 #l2598-tl .clip{display:flex;align-items:center;gap:12px;margin-top:12px;padding:6px 12px 6px 6px;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--head);font:600 15px Barlow,sans-serif;cursor:pointer}
@@ -280,7 +280,7 @@ document.getElementById('chips').addEventListener('click',ev=>{
  draw(b.dataset.f);
 });
 const lb=document.getElementById('lb');
-tl.addEventListener('click',ev=>{const c=ev.target.closest('.clip');if(!c)return;const x=E[+c.dataset.i][7],m=Array.isArray(x)?x[+c.dataset.m||0]:x;const box=document.getElementById('lbi');box.innerHTML=m.src.map((u,n)=>`<img src="${esc(u)}" alt="${esc(m.cap)}${m.src.length>1?(m.k==='photo'?', photo ':', page ')+(n+1):''}">`).join('');document.getElementById('lbc').textContent=m.cap+(m.cr?' '+m.cr+'.':'');lb.showModal();box.scrollTop=0});
+tl.addEventListener('click',ev=>{const q=ev.target.closest('.cap'),c=q?q.previousElementSibling:ev.target.closest('.clip');if(!c)return;const x=E[+c.dataset.i][7],m=Array.isArray(x)?x[+c.dataset.m||0]:x;const box=document.getElementById('lbi');box.innerHTML=m.src.map((u,n)=>`<img src="${esc(u)}" alt="${esc(m.cap)}${m.src.length>1?(m.k==='photo'?', photo ':', page ')+(n+1):''}">`).join('');document.getElementById('lbc').textContent=m.cap+(m.cr?' '+m.cr+'.':'');lb.showModal();box.scrollTop=0});
 document.getElementById('lbx').addEventListener('click',()=>lb.close());
 lb.addEventListener('click',ev=>{if(ev.target===lb)lb.close()});
 const F=[["Firefighter Johnny Thomas","January 30, 2006","Occupational cancer","clips/fallen/thomas.jpg"],["Technician I Kyle R. Wilson","April 16, 2007","Fireground, Marsh Overlook Drive","clips/fallen/wilson.jpg"],["Lieutenant Timothy \"Timmy\" Lake","February 2011","Occupational cancer","clips/fallen/lake.jpg"],["Technician II Marcello Trejo","July 4, 2014","Died by suicide","clips/fallen/trejo.jpg"],["Technician II Derek Shifflett","October 12, 2022","Cardiac","clips/fallen/shifflett.jpg"],["Retired Assistant Chief Lance McClintock","May 14, 2025","Occupational cancer","clips/fallen/mcclintock.jpg"]];

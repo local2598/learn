@@ -72,8 +72,7 @@ html{scroll-padding-top:47px}
 #l2598-tl .m.lead .clip>img{aspect-ratio:auto 4/3;max-height:420px}
 #l2598-tl .m.wide .clip>img{aspect-ratio:16/10}
 #l2598-tl .clip:hover img{opacity:.92}
-#l2598-tl .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:3px}
-#l2598-tl .cnt{position:absolute;right:8px;bottom:8px;background:rgba(20,33,61,.88);color:#fff;border-radius:14px;padding:3px 11px;font-size:13px}
+#l2598-tl .more.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
 #l2598-tl .clip .alt{display:none;padding:14px}
 #l2598-tl .clip.noimg .alt{display:block}
 #l2598-tl .m p{margin:0}
@@ -303,13 +302,15 @@ const E=[
 const tags={v:"VPFF",u:"Local 2598",d:"Department",f:"First",i:"Incident",s:"Station",n:"IAFF"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tl=document.getElementById('tl');
-const media=e=>{const M=Array.isArray(e[7])?e[7]:[e[7]];const F=M.map((m,j)=>{
- const c=m.src.length,ph=m.k==="photo",lead=!j,wide=j&&j===M.length-1&&j%2===1;
- const what=({clipping:"newspaper clipping",document:"original document",photo:c>1?"photos":"photo"})[m.k]||"original";
- const im=u=>`<img src="${esc(u)}"${m.pos?' style="object-position:'+m.pos+'"':''} alt="" loading="lazy" onerror="noImg(this)">`;
- return `<figure class="m${lead?' lead':''}${wide?' wide':''}${ph?'':' doc'}"><button class="clip" data-i="${E.indexOf(e)}" data-m="${j}" aria-label="See the ${what} larger">${im(m.src[0])}${lead&&ph&&c>4?'<span class="strip">'+m.src.slice(1,5).map(im).join('')+'</span>':''}${c>1?`<span class="cnt">${c} ${ph?'photos':'pages'}</span>`:''}<span class="alt">See the ${what}</span></button><p class="cap">${esc(m.sc||(m.caps?m.caps[0]:m.cap))}</p>${m.cr?'<p class="cr">'+esc(m.cr)+'</p>':''}</figure>`});return [F[0],F.slice(1).join('')]};
+const media=e=>{const M=Array.isArray(e[7])?e[7]:[e[7]];
+ const S=M.flatMap((m,j)=>m.src.map((u,n)=>({m,j,u,n})));const x=S.length-1,three=x>5;
+ const F=S.map(({m,j,u,n},i)=>{
+ const ph=m.k==="photo",lead=!i,wide=i&&i===x&&x%(three?3:2)===1;
+ const what=({clipping:"newspaper clipping",document:"original document",photo:"photo"})[m.k]||"original";
+ const cap=n?m.caps[n]:m.sc||(m.caps?m.caps[0]:m.cap);
+ return `<figure class="m${lead?' lead':''}${wide?' wide':''}${ph?'':' doc'}"><button class="clip" data-i="${E.indexOf(e)}" data-m="${j}" data-n="${n}" aria-label="See the ${what} larger"><img src="${esc(u)}"${m.pos?' style="object-position:'+m.pos+'"':''} alt="" loading="lazy" onerror="noImg(this)"><span class="alt">See the ${what}</span></button><p class="cap">${esc(cap)}</p>${m.cr&&!n?'<p class="cr">'+esc(m.cr)+'</p>':''}</figure>`});return [F[0],F.slice(1).join(''),three]};
 const qt=e=>e[9]?`<blockquote class="q"><p>${esc(e[9].q)}</p><cite>${esc(e[9].by)}</cite></blockquote>`:'';
-const rest=e=>{const [l,r]=e[7]?media(e):['',''];return l+(r||e[9]?'<div class="more">'+qt(e)+r+'</div>':'')};
+const rest=e=>{const [l,r,t]=e[7]?media(e):['',''];return l+(r||e[9]?'<div class="more'+(t?' three':'')+'">'+qt(e)+r+'</div>':'')};
 window.noImg=i=>{const b=i.closest('.clip');i.remove();if(b&&!b.querySelector('img'))b.classList.add('noimg')};
 function draw(f){
  tl.innerHTML=E.filter(e=>f==="all"||(e[2]===f||f==="n"&&e[2]==="v")).map((e,n)=>`<li class="${e[2]}${e[5]?' key':''}${n%2?' r':''}"><div class="yr">${e[0]}</div><div class="card"><div class="meta"><span class="tag">${tags[e[2]]}</span> · ${e[6]?'<span class="about">about '+esc(e[1])+'</span>':esc(e[1])}</div><h3>${esc(e[3])}</h3>${e[4]?'<p>'+esc(e[4])+'</p>':''}${e[8]?(Array.isArray(e[8][0])?e[8]:[e[8]]).map(l=>'<a class="vl" href="'+esc(l[1])+'"'+(l[1][0]==='#'?'':' target="_blank" rel="noopener"')+'>'+(l[2]?esc(l[2]):'Visit the '+esc(l[0]))+'</a>').join('<br>'):''}</div>${rest(e)}</li>`).join('');
@@ -321,7 +322,7 @@ document.getElementById('chips').addEventListener('click',ev=>{
  draw(b.dataset.f);
 });
 const lb=document.getElementById('lb');
-tl.addEventListener('click',ev=>{const q=ev.target.closest('.cap'),c=q?q.previousElementSibling:ev.target.closest('.clip');if(!c)return;const x=E[+c.dataset.i][7],m=Array.isArray(x)?x[+c.dataset.m||0]:x;const box=document.getElementById('lbi');box.innerHTML=m.src.map((u,n)=>{const t=m.caps?m.caps[n]:m.cap;return `<img src="${esc(u)}" alt="${esc(t)}">${m.caps?`<p class="pc">${esc(t)}</p>`:''}`}).join('');document.getElementById('lbc').textContent=[m.caps?'':m.cap,m.cr?m.cr+'.':''].filter(Boolean).join(' ');lb.showModal();box.scrollTop=0});
+tl.addEventListener('click',ev=>{const q=ev.target.closest('.cap'),c=q?q.previousElementSibling:ev.target.closest('.clip');if(!c)return;const x=E[+c.dataset.i][7],m=Array.isArray(x)?x[+c.dataset.m||0]:x;const box=document.getElementById('lbi');const at=+c.dataset.n||0,S=m.k==='photo'?[at]:m.src.map((u,n)=>n).slice(at);box.innerHTML=S.map(n=>{const u=m.src[n],t=m.caps?m.caps[n]:m.cap;return `<img src="${esc(u)}" alt="${esc(t)}">${m.caps?`<p class="pc">${esc(t)}</p>`:''}`}).join('');document.getElementById('lbc').textContent=[m.caps?'':m.cap,m.cr?m.cr+'.':''].filter(Boolean).join(' ');lb.showModal();box.scrollTop=0});
 document.getElementById('lbx').addEventListener('click',()=>lb.close());
 lb.addEventListener('click',ev=>{if(ev.target===lb)lb.close()});
 const F=[["Firefighter Johnny Thomas","January 30, 2006","Occupational cancer","clips/fallen/thomas.jpg"],["Technician I Kyle R. Wilson","April 16, 2007","Fireground, Marsh Overlook Drive","clips/fallen/wilson.jpg"],["Lieutenant Timothy \"Timmy\" Lake","February 2011","Occupational cancer","clips/fallen/lake.jpg"],["Technician II Marcello Trejo","July 4, 2014","Died by suicide","clips/fallen/trejo.jpg"],["Technician II Derek Shifflett","October 12, 2022","Cardiac","clips/fallen/shifflett.jpg"],["Retired Assistant Chief Lance McClintock","May 14, 2025","Occupational cancer","clips/fallen/mcclintock.jpg"]];
